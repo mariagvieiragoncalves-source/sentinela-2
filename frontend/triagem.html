@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triagem Hospitalar</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+:root {
+--gold: #b99a62;
+--gold-dark: #967747;
+--gold-light: #e8dcc4;
+--cream: #f8f5ef;
+--ivory: #fffdf9;
+--text: #51483d;
+--muted: #938779;
+--border: #e9e1d4;
+}
+
+body {
+font-family: 'Montserrat', sans-serif;
+min-height: 100vh;
+padding: 30px 15px 40px;
+background:
+radial-gradient(circle at top right, #eee5d5 0, transparent 35%),
+var(--cream);
+color: var(--text);
+}
+
+.triagem-container {
+max-width: 1050px;
+margin: 20px auto;
+padding: 35px;
+background: var(--ivory);
+border: 1px solid var(--border);
+border-radius: 18px;
+box-shadow: 0 12px 35px rgba(100, 78, 45, 0.08);
+}
+
+.voltar {
+margin-bottom: 24px;
+}
+
+.voltar a {
+color: var(--gold-dark);
+font-size: 13px;
+font-weight: 600;
+text-decoration: none;
+transition: .2s;
+}
+
+.voltar a:hover {
+color: var(--gold);
+display: inline-block;
+transform: translateX(-3px);
+}
+
+.topo {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 15px;
+flex-wrap: wrap;
+padding-bottom: 22px;
+border-bottom: 1px solid var(--border);
+}
+
+h1, h2 {
+color: var(--gold-dark);
+font-family: 'Cormorant Garamond', serif;
+font-weight: 700;
+}
+
+h1 {
+font-size: 36px;
+}
+
+h2 {
+font-size: 28px;
+margin-bottom: 18px;
+}
+
+.fila {
+margin: 28px 0;
+padding: 24px;
+background: #f8f5ef;
+border: 1px solid var(--border);
+border-radius: 14px;
+}
+
+#fila-pacientes {
+margin-bottom: 18px;
+color: var(--muted);
+font-size: 13px;
+}
+
+.paciente-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 12px;
+margin: 12px 0;
+padding: 17px;
+background: var(--ivory);
+border: 1px solid var(--border);
+border-radius: 11px;
+box-shadow: 0 3px 10px rgba(100, 78, 45, 0.04);
+transition: .2s;
+}
+
+.paciente-item:hover {
+border-color: #d7c5a4;
+box-shadow: 0 5px 14px rgba(100, 78, 45, 0.08);
+}
+
+.paciente-item span {
+font-weight: 600;
+font-size: 13px;
+flex: 1;
+min-width: 150px;
+color: var(--text);
+}
+
+input, select, textarea, button {
+font: inherit;
+}
+
+input, select, textarea {
+display: block;
+width: 100%;
+margin: 8px 0 18px;
+padding: 13px 14px;
+border: 1px solid #e4dac8;
+border-radius: 9px;
+background: #fcfaf6;
+color: var(--text);
+outline: none;
+font-family: 'Montserrat', sans-serif;
+font-size: 13px;
+transition: .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+border-color: var(--gold);
+background: white;
+box-shadow: 0 0 0 3px #eee5d4;
+}
+
+input::placeholder, textarea::placeholder {
+color: #aaa092;
+}
+
+label {
+color: var(--gold-dark);
+font-size: 12px;
+font-weight: 600;
+}
+
+textarea {
+resize: vertical;
+}
+
+button {
+padding: 12px 18px;
+border: 0;
+border-radius: 9px;
+background: var(--gold);
+color: white;
+font-family: 'Montserrat', sans-serif;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+transition: .2s;
+}
+
+button:hover {
+background: var(--gold-dark);
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(100, 78, 45, 0.12);
+}
+
+button:active {
+transform: scale(.98);
+}
+
+.fila > button {
+background: var(--gold-light);
+color: var(--gold-dark);
+}
+
+.fila > button:hover {
+background: #dfcfb0;
+}
+
+.paciente-item button {
+padding: 10px 15px;
+font-size: 11px;
+white-space: nowrap;
+}
+
+.paciente-item button:last-child {
+background: #eee8dc;
+color: #79684d;
+}
+
+.paciente-item button:last-child:hover {
+background: #e3d8c5;
+}
+
+.mensagem {
+margin-top: 18px;
+padding: 16px;
+white-space: pre-wrap;
+border-radius: 10px;
+background: #f8f5ef;
+color: var(--gold-dark);
+border: 1px solid var(--border);
+font-size: 13px;
+line-height: 1.6;
+}
+
+.mensagem.verde {
+background: #e4eddf;
+color: #58734e;
+border: 1px solid #d2e1ca;
+}
+
+.mensagem.amarelo {
+background: #f7edcf;
+color: #96732c;
+border: 1px solid #eadbb0;
+}
+
+.mensagem.vermelho {
+background: #f8e1df;
+color: #a34c43;
+border: 1px solid #edcfcb;
+}
+
+hr {
+border: 0;
+border-top: 1px solid var(--border);
+margin: 32px 0;
+}
+
+#form-triagem {
+padding: 25px;
+background: #fffefa;
+border: 1px solid var(--border);
+border-radius: 14px;
+box-shadow: 0 5px 18px rgba(100, 78, 45, 0.05);
+}
+
+#form-triagem button[type="submit"] {
+width: 100%;
+margin-top: 5px;
+padding: 14px;
+}
+
+@media (max-width: 600px) {
+body {
+padding: 12px 8px 25px;
+}
+
+.triagem-container {
+margin: 8px auto;
+padding: 20px 16px;
+border-radius: 15px;
+}
+
+.topo {
+align-items: flex-start;
+}
+
+h1 {
+font-size: 30px;
+}
+
+h2 {
+font-size: 25px;
+}
+
+.fila {
+padding: 16px;
+}
+
+.paciente-item {
+flex-direction: column;
+align-items: stretch;
+}
+
+.paciente-item span {
+min-width: 0;
+}
+
+.paciente-item button {
+width: 100%;
+}
+
+.topo button {
+width: 100%;
+}
+
+#form-triagem {
+padding: 18px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<main class="triagem-container">
+
+<div class="voltar">
+<a href="index.html">← Voltar para o início</a>
+</div>
+
+<div class="topo">
+<h1>Triagem Hospitalar</h1>
+
+<button type="button" onclick="abrirTV()">
+📺 Abrir tela da TV
+</button>
+</div>
+
+<section class="fila">
+
+<h2>Pacientes aguardando triagem</h2>
+
+<div id="fila-pacientes">
+Carregando pacientes...
+</div>
+
+<button type="button" onclick="carregarPacientes()">
+Atualizar lista
+</button>
+
+</section>
+
+<hr>
+
+<h2>Registrar triagem</h2>
+
+<form id="form-triagem">
+
+<label for="nome">Nome do paciente</label>
+
+<input
+id="nome"
+required
+placeholder="Selecione um paciente ou digite o nome"
+>
+
+<input id="pacienteId" type="hidden">
+
+<label for="sintoma">Sintoma principal</label>
+
+<select id="sintoma" required>
+<option value="">Selecione o sintoma</option>
+<option value="Febre">Febre</option>
+<option value="Dor">Dor</option>
+<option value="Falta de ar">Falta de ar</option>
+<option value="Tosse">Tosse</option>
+<option value="Náusea">Náusea</option>
+<option value="Vômito">Vômito</option>
+<option value="Ferimento">Ferimento</option>
+<option value="Outro">Outro</option>
+</select>
+
+<label for="temp">Temperatura (°C)</label>
+
+<input
+id="temp"
+type="number"
+step="0.1"
+placeholder="Ex.: 37.5"
+>
+
+<label for="alergia">Alergias</label>
+
+<input
+id="alergia"
+placeholder="Informe alergias conhecidas"
+>
+
+<label for="observacao">Observações</label>
+
+<textarea
+id="observacao"
+rows="3"
+placeholder="Observações adicionais"
+></textarea>
+
+<button type="submit">
+Salvar triagem
+</button>
+
+</form>
+
+<div
+id="mensagem"
+class="mensagem"
+role="status"
+></div>
+
+</main>
+
+<script>
+
+const fila = document.getElementById("fila-pacientes");
+const mensagem = document.getElementById("mensagem");
+
+// Remove as cores anteriores da mensagem
+function limparMensagem() {
+mensagem.className = "mensagem";
+mensagem.textContent = "";
+}
+
+// Abre a tela da TV
+function abrirTV() {
+window.open("/tv.html", "_blank");
+}
+
+// Carrega os pacientes aguardando triagem
+async function carregarPacientes() {
+
+try {
+
+const resposta = await fetch("/pacientes", {
+cache: "no-store"
+});
+
+if (!resposta.ok) {
+throw new Error("Erro HTTP " + resposta.status);
+}
+
+const pacientes = await resposta.json();
+
+const aguardando = pacientes.filter(
+p => p.status === "triagem"
+);
+
+fila.replaceChildren();
+
+if (aguardando.length === 0) {
+
+fila.textContent =
+"Nenhum paciente aguardando triagem.";
+
+return;
+}
+
+aguardando.forEach(paciente => {
+
+const item = document.createElement("div");
+item.className = "paciente-item";
+
+const texto = document.createElement("span");
+
+texto.textContent =
+`${paciente.nome} — ${paciente.tipo || "Atendimento"}`;
+
+// Botão selecionar
+const selecionar = document.createElement("button");
+
+selecionar.type = "button";
+selecionar.textContent = "Selecionar";
+
+selecionar.addEventListener("click", () => {
+
+document.getElementById("nome").value =
+paciente.nome;
+
+document.getElementById("pacienteId").value =
+paciente.id;
+
+limparMensagem();
+
+mensagem.textContent =
+"Paciente selecionado: " + paciente.nome;
+
+});
+
+// Botão chamar na TV
+const chamar = document.createElement("button");
+
+chamar.type = "button";
+chamar.textContent = "Chamar na TV";
+
+chamar.addEventListener("click", () => {
+chamarNaTV(paciente.nome);
+});
+
+item.append(texto, selecionar, chamar);
+
+fila.appendChild(item);
+
+});
+
+} catch (erro) {
+
+console.error(erro);
+
+fila.textContent =
+"Erro ao carregar pacientes. Confira se o servidor está ligado.";
+
+}
+}
+
+// Chama o paciente na TV
+async function chamarNaTV(nome) {
+
+limparMensagem();
+
+mensagem.textContent =
+"Enviando chamada para a TV...";
+
+try {
+
+const resposta = await fetch("/tv/chamar", {
+
+method: "POST",
+
+headers: {
+"Content-Type": "application/json"
+},
+
+body: JSON.stringify({
+localTipo: "GUICHÊ",
+localNumero: "01",
+paciente: nome
+})
+
+});
+
+const dados = await resposta.json();
+
+if (!resposta.ok) {
+throw new Error(
+dados.erro || "Não foi possível chamar."
+);
+}
+
+mensagem.textContent =
+`Paciente ${nome} chamado na TV!`;
+
+} catch (erro) {
+
+console.error("Erro ao chamar na TV:", erro);
+
+mensagem.textContent =
+"Não foi possível chamar o paciente. Confira o servidor.";
+
+}
+}
+
+// Salvar triagem
+document.getElementById("form-triagem")
+.addEventListener("submit", async event => {
+
+event.preventDefault();
+
+limparMensagem();
+
+mensagem.textContent = "Salvando triagem...";
+
+const temperaturaTexto =
+document.getElementById("temp").value;
+
+const temperatura = temperaturaTexto === ""
+? null
+: Number(temperaturaTexto);
+
+const dados = {
+
+nome: document.getElementById("nome").value.trim(),
+
+pacienteId:
+document.getElementById("pacienteId").value || null,
+
+sintoma:
+document.getElementById("sintoma").value,
+
+temperatura,
+
+alergia:
+document.getElementById("alergia").value.trim(),
+
+observacao:
+document.getElementById("observacao").value.trim()
+
+};
+
+try {
+
+const resposta = await fetch("/triagem", {
+
+method: "POST",
+
+headers: {
+"Content-Type": "application/json"
+},
+
+body: JSON.stringify(dados)
+
+});
+
+const resultado = await resposta.json();
+
+if (!resposta.ok) {
+
+throw new Error(
+resultado.erro || "Erro ao salvar triagem."
+);
+
+}
+
+// Identifica a classificação de risco
+const risco = String(resultado.risco || "")
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g, "")
+.toLowerCase()
+.trim();
+
+// Aplica a cor correspondente
+mensagem.className = "mensagem";
+
+if (risco.includes("verde")) {
+
+mensagem.classList.add("verde");
+
+} else if (risco.includes("amarelo")) {
+
+mensagem.classList.add("amarelo");
+
+} else if (risco.includes("vermelho")) {
+
+mensagem.classList.add("vermelho");
+
+}
+
+// Exibe o resultado
+mensagem.textContent =
+`Triagem salva! Classificação registrada: ${resultado.risco}.`;
+
+// Limpa o formulário
+event.target.reset();
+
+document.getElementById("pacienteId").value = "";
+
+// Atualiza a fila
+carregarPacientes();
+
+} catch (erro) {
+
+console.error(erro);
+
+limparMensagem();
+
+mensagem.textContent = erro.message;
+
+}
+
+});
+
+// Carrega os pacientes ao abrir a página
+carregarPacientes();
+
+// Atualiza a fila automaticamente a cada 10 segundos
+setInterval(carregarPacientes, 10000);
+
+</script>
+
+</body>
+</html>

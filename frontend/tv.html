@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Hospitalar - TV</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Montserrat', sans-serif;
+}
+
+:root {
+--gold: #b99a62;
+--gold-dark: #967747;
+--gold-light: #e8dcc4;
+--cream: #f8f5ef;
+--ivory: #fffdf9;
+--text: #51483d;
+--muted: #938779;
+--border: #e9e1d4;
+}
+
+body {
+background:
+radial-gradient(circle at top left, #eee5d5, transparent 40%),
+linear-gradient(135deg, #f8f5ef, #eee8dd);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+overflow: hidden;
+}
+
+.links-voltar {
+position: fixed;
+bottom: 15px;
+left: 20px;
+display: flex;
+gap: 12px;
+z-index: 10;
+}
+
+.links-voltar a {
+color: var(--gold-dark);
+text-decoration: none;
+font-size: 13px;
+font-weight: 600;
+background: var(--ivory);
+border: 1px solid var(--border);
+padding: 10px 15px;
+border-radius: 10px;
+transition: .25s;
+}
+
+.links-voltar a:hover {
+color: white;
+background: var(--gold);
+border-color: var(--gold);
+}
+
+.tv-container {
+display: flex;
+width: 95vw;
+height: 90vh;
+gap: 20px;
+}
+
+.left-panel {
+display: flex;
+flex-direction: column;
+width: 35%;
+gap: 20px;
+min-width: 0;
+}
+
+.right-panel {
+display: flex;
+flex-direction: column;
+width: 65%;
+gap: 25px;
+min-width: 0;
+}
+
+.box {
+background: var(--ivory);
+border: 1px solid var(--border);
+border-radius: 24px;
+padding: 24px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+box-shadow: 0 8px 28px rgba(120, 99, 65, .08);
+min-width: 0;
+}
+
+.box-title {
+color: var(--gold-dark);
+font-family: 'Cormorant Garamond', serif;
+font-size: 2.2vw;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 3px;
+margin-bottom: 16px;
+}
+
+/* LOCAL / CONSULTÓRIO */
+
+.local-box {
+flex: 1;
+background: linear-gradient(145deg, #fffdf9, #f1eadd);
+border-color: var(--gold-light);
+}
+
+.local-number {
+color: var(--gold-dark);
+font-family: 'Cormorant Garamond', serif;
+font-size: 9vw;
+font-weight: 700;
+line-height: 1;
+}
+
+/* HISTÓRICO */
+
+.history-box {
+flex: 1;
+justify-content: flex-start;
+background: var(--ivory);
+border-color: var(--border);
+overflow: hidden;
+}
+
+.history-box .box-title {
+font-size: 1.7vw;
+color: var(--gold-dark);
+padding-bottom: 12px;
+border-bottom: 1px solid var(--gold-light);
+width: 100%;
+}
+
+#history-list {
+list-style: none;
+width: 100%;
+color: var(--text);
+font-size: 1.4vw;
+font-weight: 600;
+text-align: left;
+}
+
+#history-list li {
+margin-bottom: 10px;
+border-bottom: 1px solid #eee8dc;
+padding: 10px 4px;
+overflow-wrap: anywhere;
+}
+
+/* PACIENTE CHAMADO */
+
+.patient-box {
+flex: 3;
+background: var(--ivory);
+border: 3px solid var(--gold-light);
+border-radius: 28px;
+padding: 30px;
+}
+
+.patient-box .box-title {
+color: var(--gold);
+font-size: 2.5vw;
+letter-spacing: 5px;
+}
+
+.patient-name {
+color: var(--gold-dark);
+font-family: 'Cormorant Garamond', serif;
+font-size: 6.5vw;
+font-weight: 700;
+line-height: 1.2;
+overflow-wrap: anywhere;
+padding: 10px;
+}
+
+/* IDENTIFICAÇÃO DO SISTEMA */
+
+.logo-box {
+flex: 1;
+background: linear-gradient(135deg, #b99a62, #967747);
+border: none;
+border-radius: 24px;
+position: relative;
+overflow: hidden;
+}
+
+.logo-box::before {
+content: "";
+position: absolute;
+width: 180px;
+height: 180px;
+border: 1px solid rgba(255,255,255,.2);
+border-radius: 50%;
+top: -100px;
+right: -40px;
+}
+
+.logo-box::after {
+content: "";
+position: absolute;
+width: 130px;
+height: 130px;
+border: 1px solid rgba(255,255,255,.15);
+border-radius: 50%;
+bottom: -75px;
+left: -30px;
+}
+
+.logo-img {
+width: 75%;
+max-width: 350px;
+max-height: 90%;
+object-fit: contain;
+}
+
+/* STATUS */
+
+.status {
+color: var(--gold-dark);
+font-size: 14px;
+font-weight: 500;
+margin-top: 18px;
+padding: 9px 18px;
+background: #f5efe3;
+border: 1px solid var(--gold-light);
+border-radius: 20px;
+}
+
+/* ANIMAÇÃO DE CHAMADA */
+
+@keyframes flash {
+0%, 100% {
+opacity: 1;
+transform: scale(1);
+box-shadow: 0 8px 28px rgba(120, 99, 65, .08);
+}
+
+50% {
+opacity: .65;
+transform: scale(.99);
+box-shadow: 0 0 25px rgba(185, 154, 98, .25);
+}
+}
+
+.flash {
+animation: flash .5s ease 3;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+.tv-container {
+gap: 10px;
+}
+
+.left-panel {
+gap: 10px;
+}
+
+.right-panel {
+gap: 15px;
+}
+
+.box {
+padding: 12px;
+border-radius: 16px;
+}
+
+.box-title {
+font-size: 3vw;
+}
+
+.history-box .box-title {
+font-size: 2.8vw;
+}
+
+#history-list {
+font-size: 2.5vw;
+}
+
+.patient-name {
+font-size: 6vw;
+}
+
+.status {
+font-size: 11px;
+padding: 6px 10px;
+}
+
+.links-voltar {
+left: 10px;
+bottom: 8px;
+gap: 6px;
+}
+
+.links-voltar a {
+font-size: 10px;
+padding: 8px 10px;
+}
+}
+
+</style>
+</head>
+
+<body>
+<div class="links-voltar">
+<a href="medico.html">← Painel Médico</a>
+<a href="triagem.html">← Painel Triagem</a>
+</div>
+
+<main class="tv-container">
+<section class="left-panel">
+<div class="box local-box">
+<div class="box-title" id="local-tipo">GUICHÊ</div>
+<div class="local-number" id="local-numero">---</div>
+</div>
+
+<div class="box history-box">
+<div class="box-title">ÚLTIMAS CHAMADAS</div>
+<ul id="history-list"></ul>
+</div>
+</section>
+
+<section class="right-panel">
+<div class="box patient-box">
+<div class="box-title">PACIENTE</div>
+<div class="patient-name" id="patient-name">
+AGUARDANDO...
+</div>
+<div class="status" id="status">Conectando ao servidor...</div>
+</div>
+
+<div class="box logo-box">
+<img src="logo.png" alt="Sistema Hospitalar" class="logo-img">
+</div>
+</section>
+</main>
+
+<script>
+let ultimoID = null;
+
+async function atualizar() {
+const status = document.getElementById("status");
+
+try {
+const resposta = await fetch("/tv/chamada", {
+cache: "no-store"
+});
+
+if (!resposta.ok) {
+throw new Error("Erro HTTP " + resposta.status);
+}
+
+const dados = await resposta.json();
+const chamada = dados.chamada;
+const historico = Array.isArray(dados.historico)
+? dados.historico
+: [];
+
+if (chamada) {
+document.getElementById("local-tipo").textContent =
+chamada.localTipo || "GUICHÊ";
+
+document.getElementById("local-numero").textContent =
+chamada.localNumero || "01";
+
+document.getElementById("patient-name").textContent =
+chamada.paciente || "AGUARDANDO...";
+
+status.textContent = "Tela conectada";
+
+if (chamada.id !== ultimoID) {
+ultimoID = chamada.id;
+
+const caixa =
+document.querySelector(".patient-box");
+
+caixa.classList.remove("flash");
+void caixa.offsetWidth;
+caixa.classList.add("flash");
+}
+} else {
+status.textContent = "Aguardando próxima chamada";
+}
+
+const lista = document.getElementById("history-list");
+lista.replaceChildren();
+
+historico.slice(0, 4).forEach(item => {
+const li = document.createElement("li");
+
+li.textContent =
+`${item.localTipo || "GUICHÊ"} ` +
+`${item.localNumero || "01"} - ` +
+`${item.paciente || "Paciente"}`;
+
+lista.appendChild(li);
+});
+
+} catch (erro) {
+console.error("Erro ao atualizar TV:", erro);
+status.textContent = "Erro de conexão com o servidor";
+}
+}
+
+atualizar();
+setInterval(atualizar, 2000);
+</script>
+</body>
+</html>
+

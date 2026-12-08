@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Bellevie Hospital</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+:root {
+--gold: #b99a62;
+--gold-dark: #947546;
+--gold-light: #e8d9b9;
+--cream: #faf8f3;
+--ivory: #fffefa;
+--text: #625b4e;
+--muted: #a49a88;
+--border: #e9e1d2;
+}
+
+body {
+margin: 0;
+min-height: 100vh;
+padding: 40px 20px;
+font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+background:
+radial-gradient(circle at top left, #f1e8d6, transparent 40%),
+linear-gradient(135deg, #f8f5ed, #f1ece1, #eee5d5);
+color: var(--text);
+}
+
+/* CONTAINER PRINCIPAL */
+.container {
+width: 100%;
+max-width: 680px;
+margin: 25px auto;
+padding: 42px 45px;
+background: rgba(255, 254, 250, 0.97);
+border: 1px solid var(--border);
+border-radius: 20px;
+box-shadow: 0 18px 50px rgba(117, 97, 61, 0.10);
+}
+
+/* BOTÃO ALMOXARIFADO */
+.btn-almoxarifado {
+display: block;
+width: 100%;
+height: 46px;
+margin: 0 0 24px;
+border: 1px solid #d9c49c;
+border-radius: 10px;
+background: linear-gradient(110deg, #eee2c9, #dfc99e);
+color: #75603c;
+font-family: inherit;
+font-size: 13px;
+font-weight: 700;
+cursor: pointer;
+transition: 0.25s ease;
+}
+
+.btn-almoxarifado:hover {
+background: linear-gradient(110deg, #e5d5b5, #d4bd8e);
+transform: translateY(-2px);
+box-shadow: 0 6px 15px rgba(157, 127, 76, 0.15);
+}
+
+/* LINK DE VOLTAR */
+.voltar {
+display: inline-flex;
+align-items: center;
+margin-bottom: 30px;
+color: var(--gold-dark);
+text-decoration: none;
+font-size: 13px;
+font-weight: 600;
+transition: 0.2s ease;
+}
+
+.voltar:hover {
+color: #72572f;
+transform: translateX(-3px);
+}
+
+/* CABEÇALHO */
+.topo {
+text-align: center;
+margin-bottom: 35px;
+padding-bottom: 27px;
+border-bottom: 1px solid #eee7da;
+}
+
+.logo {
+display: block;
+width: 190px;
+max-width: 100%;
+height: 85px;
+object-fit: contain;
+margin: 0 auto 22px;
+}
+
+h2 {
+margin: 0 0 9px;
+color: #927747;
+font-family: "Cormorant Garamond", Georgia, serif;
+font-size: 31px;
+font-weight: 600;
+letter-spacing: 0.2px;
+}
+
+.subtitulo {
+margin: 0;
+color: var(--muted);
+font-size: 12px;
+letter-spacing: 0.5px;
+}
+
+/* FORMULÁRIO */
+label {
+display: block;
+margin: 20px 0 9px;
+color: #77694f;
+font-size: 13px;
+font-weight: 700;
+}
+
+input,
+select {
+display: block;
+width: 100%;
+height: 49px;
+padding: 0 15px;
+border: 1px solid #e5dccb;
+border-radius: 10px;
+background: #fcfaf6;
+color: #625b4e;
+font-family: inherit;
+font-size: 13px;
+outline: none;
+transition: all 0.25s ease;
+}
+
+input::placeholder {
+color: #b6ad9e;
+}
+
+input:focus,
+select:focus {
+border-color: #c4a875;
+background: #fffefa;
+box-shadow: 0 0 0 3px rgba(196, 168, 117, 0.14);
+}
+
+/* BOTÃO CADASTRAR */
+#formUsuario button {
+width: 100%;
+height: 50px;
+margin-top: 28px;
+border: 1px solid #a98b57;
+border-radius: 10px;
+background: linear-gradient(110deg, #c8ad7c, #aa8d5c);
+color: #fffefa;
+font-family: inherit;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 0.3px;
+cursor: pointer;
+transition: all 0.25s ease;
+}
+
+#formUsuario button:hover {
+background: linear-gradient(110deg, #b99a68, #987a4c);
+box-shadow: 0 6px 16px rgba(157, 127, 76, 0.2);
+transform: translateY(-2px);
+}
+
+#formUsuario button:active {
+transform: translateY(0);
+}
+
+/* DIVISÓRIA */
+hr {
+margin: 38px 0 30px;
+border: none;
+border-top: 1px solid #eee7da;
+}
+
+/* LISTA DE USUÁRIOS */
+h3 {
+margin: 0 0 20px;
+color: #927747;
+font-family: "Cormorant Garamond", Georgia, serif;
+font-size: 23px;
+font-weight: 600;
+}
+
+.card {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+margin: 11px 0;
+padding: 17px 19px;
+border: 1px solid #e9e1d2;
+border-left: 3px solid #c2a571;
+border-radius: 10px;
+background: #fcfaf5;
+color: #817765;
+font-size: 12px;
+line-height: 1.8;
+overflow-wrap: anywhere;
+transition: all 0.2s ease;
+}
+
+.card:hover {
+background: #f7f2e8;
+border-color: #dfd2bb;
+border-left-color: #a98b57;
+transform: translateY(-1px);
+}
+
+.info-usuario {
+min-width: 0;
+overflow-wrap: anywhere;
+}
+
+.card b {
+color: #8e754b;
+font-weight: 700;
+}
+
+/* BOTÃO EXCLUIR */
+.btn-excluir {
+width: auto;
+min-width: 75px;
+height: 34px;
+margin: 0;
+padding: 0 12px;
+flex-shrink: 0;
+border: 1px solid #d9a5a0;
+border-radius: 7px;
+background: #c98279;
+color: white;
+font-family: inherit;
+font-size: 11px;
+font-weight: 700;
+cursor: pointer;
+transition: 0.2s ease;
+}
+
+.btn-excluir:hover {
+background: #b96e66;
+transform: translateY(-1px);
+}
+
+/* MENSAGENS */
+.mensagem {
+padding: 17px;
+border: 1px solid #e9e1d2;
+border-radius: 10px;
+background: #fcfaf5;
+color: #a49a88;
+font-size: 12px;
+text-align: center;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+body {
+padding: 15px 12px;
+}
+
+.container {
+margin: 12px auto;
+padding: 28px 22px;
+border-radius: 16px;
+}
+
+.topo {
+margin-bottom: 27px;
+}
+
+h2 {
+font-size: 27px;
+}
+
+h3 {
+font-size: 21px;
+}
+
+.logo {
+width: 165px;
+height: 75px;
+}
+
+input,
+select {
+height: 47px;
+}
+}
+
+@media (max-width: 420px) {
+.card {
+align-items: flex-start;
+padding: 14px 12px;
+}
+
+.btn-excluir {
+min-width: 65px;
+padding: 0 9px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+transition: none !important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<button type="button" class="btn-almoxarifado" onclick="window.location.href='almoxarifado.html'">
+📦 Acessar Almoxarifado
+</button>
+
+<a href="index.html" class="voltar">
+← Voltar para o login
+</a>
+
+<div class="topo">
+<img
+src="logo.webp"
+alt="Bellevie Hospital"
+class="logo"
+>
+
+<h2>Cadastrar Usuário</h2>
+
+<p class="subtitulo">
+Painel de administração hospitalar
+</p>
+</div>
+
+<form id="formUsuario">
+
+<label for="usuario">Nome de usuário</label>
+<input
+type="text"
+id="usuario"
+placeholder="Digite o nome de usuário"
+required
+>
+
+<label for="senha">Senha</label>
+<input
+type="password"
+id="senha"
+placeholder="Crie uma senha"
+required
+>
+
+<label for="tipo">Setor do usuário</label>
+<select id="tipo" required>
+<option value="">Selecione o setor</option>
+<option value="admin">Administrador</option>
+<option value="triagem">Triagem</option>
+<option value="medico">Médico</option>
+<option value="enfermeiro">Enfermeiro</option>
+<option value="atendimento">Atendimento</option>
+</select>
+
+<button type="submit">
+Cadastrar usuário</button>
+
+</form>
+
+<hr>
+
+<h3>Usuários cadastrados</h3>
+
+<div id="listaUsuarios">
+<p class="mensagem">
+Carregando usuários...
+</p>
+</div>
+
+</div>
+
+<script>
+const form = document.getElementById("formUsuario");
+const lista = document.getElementById("listaUsuarios");
+
+// CADASTRAR USUÁRIO
+form.addEventListener("submit", async function(e) {
+e.preventDefault();
+
+const usuario = document.getElementById("usuario").value.trim();
+const senha = document.getElementById("senha").value;
+const tipo = document.getElementById("tipo").value;
+
+try {
+const resposta = await fetch("/usuarios", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+usuario,
+senha,
+tipo
+})
+});
+
+const dados = await resposta.json();
+
+if (!resposta.ok) {
+alert(dados.erro || "Não foi possível cadastrar.");
+return;
+}
+
+alert("Usuário cadastrado com sucesso!");
+
+form.reset();
+carregarUsuarios();
+
+} catch (erro) {
+alert("Não foi possível conectar ao servidor.");
+console.error(erro);
+}
+});
+
+
+// EXCLUIR USUÁRIO
+async function excluirUsuario(usuario) {
+const confirmar = confirm(
+`Deseja realmente excluir o usuário "${usuario}"?`
+);
+
+if (!confirmar) return;
+
+try {
+const resposta = await fetch(
+`/usuarios/${encodeURIComponent(usuario)}`,
+{
+method: "DELETE"
+}
+);
+
+const dados = await resposta.json();
+
+if (!resposta.ok) {
+alert(dados.erro || "Não foi possível excluir.");
+return;
+}
+
+alert("Usuário excluído com sucesso!");
+
+carregarUsuarios();
+
+} catch (erro) {
+alert("Não foi possível conectar ao servidor.");
+console.error(erro);
+}
+}
+
+
+// CARREGAR USUÁRIOS
+async function carregarUsuarios() {
+try {
+const resposta = await fetch("/usuarios");
+
+if (!resposta.ok) {
+throw new Error("Falha ao carregar usuários.");
+}
+
+const usuarios = await resposta.json();
+
+lista.innerHTML = "";
+
+if (usuarios.length === 0) {
+lista.innerHTML =
+'<p class="mensagem">Nenhum usuário cadastrado ainda.</p>';
+return;
+}
+
+usuarios.forEach(u => {
+const card = document.createElement("div");
+card.className = "card";
+
+const info = document.createElement("div");
+info.className = "info-usuario";
+
+const nome = document.createElement("b");
+nome.textContent = "Usuário: ";
+
+const setor = document.createElement("b");
+setor.textContent = " | Setor: ";
+
+info.append(
+nome,
+document.createTextNode(u.usuario),
+setor,
+document.createTextNode(u.tipo)
+);
+
+// BOTÃO EXCLUIR
+const botao = document.createElement("button");
+
+botao.type = "button";
+botao.className = "btn-excluir";
+botao.textContent = "Excluir";
+
+botao.addEventListener("click", function() {
+excluirUsuario(u.usuario);
+});
+
+card.append(info, botao);
+
+lista.appendChild(card);
+});
+
+} catch (erro) {
+lista.innerHTML =
+'<p class="mensagem">Não foi possível carregar os usuários.</p>';
+
+console.error(erro);
+}
+}
+
+
+// INICIAR LISTA
+carregarUsuarios();
+
+</script>
+</body>
+</html>
+

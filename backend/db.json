@@ -1,0 +1,638 @@
+{
+  "usuarios": [
+    {
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "atendimento",
+      "senha": "123",
+      "tipo": "atendimento"
+    },
+    {
+      "usuario": "ana v",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "karol",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "bira",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "teste",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "lula inacio",
+      "senha": "123",
+      "tipo": "admin"
+    }
+  ],
+  "pacientes": [
+    {
+      "id": 1776857728699,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Particular",
+      "status": "aguardando_medico",
+      "createdAt": "2026-04-22T11:35:28.699Z"
+    },
+    {
+      "id": 1776865888237,
+      "nome": "jesus",
+      "cpf": "0000000000000",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-04-22T13:51:28.237Z"
+    },
+    {
+      "id": 1792674124916,
+      "nome": "ana v",
+      "cpf": "12345678900",
+      "tipo": "Convenio",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:02:04.916Z"
+    },
+    {
+      "id": 1792674564806,
+      "nome": "jhemile",
+      "cpf": "12345678900",
+      "tipo": "Particular",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:09:24.806Z"
+    },
+    {
+      "id": 1792677165971,
+      "nome": "karol",
+      "cpf": "12345678900",
+      "tipo": "Particular",
+      "status": "atendido",
+      "createdAt": "2026-10-22T13:52:45.971Z"
+    },
+    {
+      "id": 1793199206568,
+      "nome": "jhemile",
+      "cpf": "12345678900",
+      "tipo": "Particular",
+      "status": "atendido",
+      "createdAt": "2026-10-28T14:53:26.568Z"
+    },
+    {
+      "id": 1793803996904,
+      "nome": "samira",
+      "cpf": "12345678900",
+      "tipo": "Convenio",
+      "status": "atendido",
+      "createdAt": "2026-11-04T14:53:16.904Z"
+    },
+    {
+      "id": 1793803996905,
+      "nome": "karol",
+      "cpf": "09876543211",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-12-04T14:12:54.697Z"
+    },
+    {
+      "id": 1793803996906,
+      "nome": "teste",
+      "cpf": "00000000000",
+      "tipo": "Convenio",
+      "status": "atendido",
+      "createdAt": "2026-12-04T14:13:31.759Z"
+    },
+    {
+      "id": 1793803996907,
+      "nome": "cecilia",
+      "cpf": "71284156109",
+      "tipo": "Particular",
+      "status": "atendido",
+      "createdAt": "2026-12-08T15:00:49.021Z"
+    }
+  ],
+  "triagens": [
+    {
+      "id": 1792674770055,
+      "pacienteId": "1792674564806",
+      "nome": "jhemile",
+      "sintoma": "falta_ar_grave",
+      "temperatura": 40,
+      "alergia": "gato",
+      "observacao": "mulher",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:12:50.055Z"
+    },
+    {
+      "id": 1792675130016,
+      "pacienteId": "1792674124916",
+      "nome": "ana v",
+      "sintoma": "dor_leve",
+      "temperatura": 38,
+      "alergia": "nao",
+      "observacao": "",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "createdAt": "2026-10-22T13:18:50.016Z"
+    },
+    {
+      "id": 1793804570575,
+      "pacienteId": 1778767273416,
+      "nome": "yan",
+      "sintoma": "Falta de ar",
+      "temperatura": 39,
+      "alergia": "nenhuma",
+      "observacao": "",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "createdAt": "2026-11-04T15:02:50.575Z"
+    }
+  ],
+  "consultas": [
+    {
+      "id": 1778769363544,
+      "paciente": "teste8",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-05-14T14:36:03.544Z"
+    },
+    {
+      "id": 1780917834569,
+      "paciente": "teste",
+      "diagnostico": "etgw",
+      "medicacao": "wetwert",
+      "obs": "wetewt",
+      "createdAt": "2026-06-08T11:23:54.569Z"
+    },
+    {
+      "id": 1781007572717,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-06-09T12:19:32.717Z"
+    },
+    {
+      "id": 1781007577323,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-06-09T12:19:37.323Z"
+    },
+    {
+      "id": 1781007795864,
+      "paciente": "adriana ",
+      "diagnostico": "teste",
+      "medicacao": "Soro fisiológico",
+      "obs": "teste",
+      "createdAt": "2026-06-09T12:23:15.864Z"
+    },
+    {
+      "id": 1781007896055,
+      "paciente": "kinder ovo ",
+      "diagnostico": "tste",
+      "medicacao": "Omeprazol",
+      "obs": "teste",
+      "createdAt": "2026-06-09T12:24:56.055Z"
+    },
+    {
+      "id": 1781007993318,
+      "paciente": "testee444",
+      "diagnostico": "ewrwewer",
+      "medicacao": "Amoxicilina",
+      "obs": "gergefregreggerg",
+      "createdAt": "2026-06-09T12:26:33.318Z"
+    },
+    {
+      "id": 1781009371706,
+      "paciente": "Emily",
+      "diagnostico": "dfhdfhfhsf",
+      "medicacao": "Amoxicilina",
+      "obs": "dfhdfhdfhdfs",
+      "createdAt": "2026-06-09T12:49:31.706Z"
+    },
+    {
+      "id": 1781010710968,
+      "paciente": "test",
+      "diagnostico": "twetewtwetwete",
+      "medicacao": "Amoxicilina",
+      "obs": "wetwetewtewt",
+      "createdAt": "2026-06-09T13:11:50.968Z"
+    },
+    {
+      "id": 1781016210683,
+      "paciente": "Emily",
+      "diagnostico": "hghtshr",
+      "medicacao": "Omeprazol",
+      "obs": "rththr",
+      "createdAt": "2026-06-09T14:43:30.683Z"
+    },
+    {
+      "id": 1785930278718,
+      "paciente": "Luis Henrique",
+      "diagnostico": "",
+      "medicacao": "Amoxicilina",
+      "obs": "",
+      "createdAt": "2026-08-05T11:44:38.718Z"
+    },
+    {
+      "id": 1792673963971,
+      "paciente": "ana v",
+      "diagnostico": "virose",
+      "medicacao": "Dipirona",
+      "obs": "mulher",
+      "createdAt": "2026-10-22T12:59:23.971Z"
+    },
+    {
+      "id": 1792674825761,
+      "paciente": "jhemile",
+      "diagnostico": "gay",
+      "medicacao": "Ibuprofeno",
+      "obs": "mulher",
+      "createdAt": "2026-10-22T13:13:45.761Z"
+    },
+    {
+      "id": 1793199309469,
+      "paciente": "jhemile",
+      "diagnostico": "fresca",
+      "medicacao": "Soro fisiológico",
+      "obs": "mulher",
+      "createdAt": "2026-10-28T14:55:09.469Z"
+    },
+    {
+      "id": 1793199869544,
+      "triagemId": 1793199253093,
+      "pacienteId": 1793199206568,
+      "paciente": "jhemile",
+      "diagnostico": "fresca",
+      "medicacao": "Dramin",
+      "obs": "mulher",
+      "createdAt": "2026-10-28T15:04:29.544Z"
+    },
+    {
+      "id": 1793804098808,
+      "triagemId": 1793804048599,
+      "pacienteId": 1793803996904,
+      "paciente": "samira",
+      "diagnostico": "gay",
+      "medicacao": "Dipirona",
+      "obs": "",
+      "createdAt": "2026-11-04T14:54:58.808Z"
+    },
+    {
+      "id": 1795013530984,
+      "triagemId": 1776868937414,
+      "pacienteId": null,
+      "paciente": "kinder ovo ",
+      "diagnostico": "fdvgrtfgt",
+      "medicacao": "Amoxicilina",
+      "obs": "",
+      "createdAt": "2026-11-18T14:52:10.984Z"
+    },
+    {
+      "id": 1795013545188,
+      "triagemId": 1776871956701,
+      "pacienteId": null,
+      "paciente": "ENZO",
+      "diagnostico": "trtftgf",
+      "medicacao": "Amoxicilina",
+      "obs": "",
+      "createdAt": "2026-11-18T14:52:25.188Z"
+    },
+    {
+      "id": 1795013553840,
+      "triagemId": 1793804550144,
+      "pacienteId": 1778768219883,
+      "paciente": "test50",
+      "diagnostico": "trtree",
+      "medicacao": "Azitromicina",
+      "obs": "",
+      "createdAt": "2026-11-18T14:52:33.840Z"
+    },
+    {
+      "id": 1795013562216,
+      "triagemId": 1793804197359,
+      "pacienteId": 1785930367805,
+      "paciente": "miguel cachorro",
+      "diagnostico": "reeded",
+      "medicacao": "Ibuprofeno",
+      "obs": "",
+      "createdAt": "2026-11-18T14:52:42.216Z"
+    },
+    {
+      "id": 1795013577672,
+      "triagemId": 1792675340394,
+      "pacienteId": "1776857728699",
+      "paciente": "gabriel",
+      "diagnostico": "errtrtt",
+      "medicacao": "Paracetamol",
+      "obs": "gay",
+      "createdAt": "2026-11-18T14:52:57.672Z"
+    },
+    {
+      "id": 1795013588705,
+      "triagemId": 1793804525823,
+      "pacienteId": 1778843781579,
+      "paciente": "adriana",
+      "diagnostico": "tdse4gvt5r",
+      "medicacao": "Amoxicilina",
+      "obs": "",
+      "createdAt": "2026-11-18T14:53:08.705Z"
+    },
+    {
+      "id": 1795013604520,
+      "triagemId": 1785930084077,
+      "pacienteId": null,
+      "paciente": "Luis Henrique",
+      "diagnostico": "ryedew",
+      "medicacao": "Azitromicina",
+      "obs": "",
+      "createdAt": "2026-11-18T14:53:24.520Z"
+    },
+    {
+      "id": 1795013618201,
+      "triagemId": 1785930148054,
+      "pacienteId": null,
+      "paciente": "Luis Henrique",
+      "diagnostico": "reryer5ydr",
+      "medicacao": "Buscopan",
+      "obs": "",
+      "createdAt": "2026-11-18T14:53:38.201Z"
+    },
+    {
+      "id": 1795013630849,
+      "triagemId": 1785930079910,
+      "pacienteId": null,
+      "paciente": "Luis Henrique",
+      "diagnostico": "ettyty",
+      "medicacao": "Azitromicina",
+      "obs": "",
+      "createdAt": "2026-11-18T14:53:50.849Z"
+    },
+    {
+      "id": 1795013651257,
+      "triagemId": 1780405589261,
+      "pacienteId": null,
+      "paciente": "teste",
+      "diagnostico": "kkddjdjdjdj",
+      "medicacao": "Ibuprofeno",
+      "obs": "tewwetewst",
+      "createdAt": "2026-11-18T14:54:11.257Z"
+    },
+    {
+      "id": 1795013670707,
+      "triagemId": 1778843835856,
+      "pacienteId": null,
+      "paciente": "adriana ",
+      "diagnostico": "refussud",
+      "medicacao": "Dramin",
+      "obs": "",
+      "createdAt": "2026-11-18T14:54:30.707Z"
+    },
+    {
+      "id": 1795013688537,
+      "triagemId": 1777895934510,
+      "pacienteId": null,
+      "paciente": "teste08",
+      "diagnostico": "aaaaaaaaaa",
+      "medicacao": "Dipirona",
+      "obs": "",
+      "createdAt": "2026-11-18T14:54:48.537Z"
+    },
+    {
+      "id": 1795013697184,
+      "triagemId": 1778595086172,
+      "pacienteId": null,
+      "paciente": "testee444",
+      "diagnostico": "aaaaaaaaaaa",
+      "medicacao": "Dipirona",
+      "obs": "",
+      "createdAt": "2026-11-18T14:54:57.184Z"
+    },
+    {
+      "id": 1795013705889,
+      "triagemId": 1778595396331,
+      "pacienteId": null,
+      "paciente": "teste",
+      "diagnostico": "aaaaaaaaaaaaa",
+      "medicacao": "Dipirona",
+      "obs": "",
+      "createdAt": "2026-11-18T14:55:05.889Z"
+    },
+    {
+      "id": 1795013716849,
+      "triagemId": 1778595502464,
+      "pacienteId": null,
+      "paciente": "teste",
+      "diagnostico": "aaaaaaaaaaa",
+      "medicacao": "Dipirona",
+      "obs": "",
+      "createdAt": "2026-11-18T14:55:16.849Z"
+    },
+    {
+      "id": 1795013725585,
+      "triagemId": 1778596152632,
+      "pacienteId": null,
+      "paciente": "teste08",
+      "diagnostico": "aaaaaaaaaaaaa",
+      "medicacao": "Dipirona",
+      "obs": "teste",
+      "createdAt": "2026-11-18T14:55:25.585Z"
+    },
+    {
+      "id": 1795013733808,
+      "triagemId": 1778674614881,
+      "pacienteId": null,
+      "paciente": "teste",
+      "diagnostico": "aaaaaaaaaaaaa",
+      "medicacao": "Dipirona",
+      "obs": "awrwarwara",
+      "createdAt": "2026-11-18T14:55:33.808Z"
+    },
+    {
+      "id": 1795013743608,
+      "triagemId": 1778767334260,
+      "pacienteId": null,
+      "paciente": "yan",
+      "diagnostico": "aaaaaaaaaaaaaa",
+      "medicacao": "Paracetamol",
+      "obs": "nenhuma",
+      "createdAt": "2026-11-18T14:55:43.608Z"
+    },
+    {
+      "id": 1795013753258,
+      "triagemId": 1778768250255,
+      "pacienteId": null,
+      "paciente": "teste8",
+      "diagnostico": "aaaaaaaaaa",
+      "medicacao": "Paracetamol",
+      "obs": "teste",
+      "createdAt": "2026-11-18T14:55:53.258Z"
+    },
+    {
+      "id": 1795013774840,
+      "triagemId": 1792677203322,
+      "pacienteId": 1792677165971,
+      "paciente": "karol",
+      "diagnostico": "aaaaaaaaaaaa",
+      "medicacao": "Dipirona",
+      "obs": "",
+      "createdAt": "2026-11-18T14:56:14.840Z"
+    },
+    {
+      "id": 1795013784632,
+      "triagemId": 1792673884092,
+      "pacienteId": null,
+      "paciente": "ana v",
+      "diagnostico": "aaaaaaaaaaaaa",
+      "medicacao": "Ibuprofeno",
+      "obs": "mulher",
+      "createdAt": "2026-11-18T14:56:24.632Z"
+    },
+    {
+      "id": 1795013784633,
+      "triagemId": 1793804570576,
+      "pacienteId": 1793803996906,
+      "paciente": "teste",
+      "diagnostico": "teste",
+      "medicacao": "Amoxicilina",
+      "obs": "",
+      "createdAt": "2026-12-04T14:15:15.679Z"
+    },
+    {
+      "id": 1795013784634,
+      "triagemId": 1793804570576,
+      "pacienteId": 1793803996907,
+      "paciente": "cecilia",
+      "diagnostico": "hemorragia",
+      "medicacao": "Dipirona",
+      "obs": "curda",
+      "createdAt": "2026-12-08T15:02:00.774Z"
+    }
+  ],
+  "estoque": [
+    {
+      "id": 1,
+      "nome": "paracetamol 750",
+      "quantidade": 10,
+      "unidade": "frascos",
+      "categoria": "Analgésico/Antipirético",
+      "createdAt": "2026-11-27T14:27:37.965Z"
+    },
+    {
+      "id": 2,
+      "nome": "dipirona 1g",
+      "quantidade": 11,
+      "unidade": "frascos",
+      "categoria": "Analgésico/Antipirético",
+      "createdAt": "2026-11-27T14:32:15.766Z"
+    },
+    {
+      "id": 3,
+      "nome": "polaramine",
+      "quantidade": 0,
+      "unidade": "comprimidos",
+      "categoria": "Antialergico",
+      "createdAt": "2026-12-04T13:53:53.033Z"
+    },
+    {
+      "id": 4,
+      "nome": "cloridato de fexofenadina",
+      "quantidade": 10,
+      "unidade": "comprimidos",
+      "categoria": "Antialergico",
+      "createdAt": "2026-12-04T14:05:29.152Z"
+    },
+    {
+      "id": 5,
+      "nome": "ibrupofemo",
+      "quantidade": 10,
+      "unidade": "ampolas",
+      "categoria": "Antialergico",
+      "createdAt": "2026-12-08T15:03:19.720Z"
+    }
+  ],
+  "entradasEstoque": [
+    {
+      "id": 6,
+      "medicamentoId": 5,
+      "nome": "ibrupofemo",
+      "quantidade": 10,
+      "unidade": "ampolas",
+      "tipo": "Cadastro inicial",
+      "observacao": "Primeira entrada no estoque",
+      "usuario": "medico",
+      "data": "2026-12-08T15:03:19.720Z"
+    },
+    {
+      "id": 5,
+      "medicamentoId": 3,
+      "nome": "polaramine",
+      "quantidade": 9,
+      "unidade": "comprimidos",
+      "tipo": "Ajuste de saída",
+      "observacao": "Ajuste manual",
+      "usuario": "Administrador do Sistema",
+      "data": "2026-12-04T14:11:47.504Z"
+    },
+    {
+      "id": 4,
+      "medicamentoId": 4,
+      "nome": "cloridato de fexofenadina",
+      "quantidade": 10,
+      "unidade": "comprimidos",
+      "tipo": "Cadastro inicial",
+      "observacao": "Primeira entrada no estoque",
+      "usuario": "Administrador do Sistema",
+      "data": "2026-12-04T14:05:29.153Z"
+    },
+    {
+      "id": 3,
+      "medicamentoId": 3,
+      "nome": "polaramine",
+      "quantidade": 9,
+      "unidade": "comprimidos",
+      "tipo": "Cadastro inicial",
+      "observacao": "Primeira entrada no estoque",
+      "usuario": "Almoxarifado",
+      "data": "2026-12-04T13:53:53.033Z"
+    },
+    {
+      "id": 2,
+      "medicamentoId": 2,
+      "nome": "dipirona 1g",
+      "quantidade": 11,
+      "unidade": "frascos",
+      "tipo": "Cadastro inicial",
+      "observacao": "Primeira entrada no estoque",
+      "usuario": "Almoxarifado",
+      "data": "2026-11-27T14:32:15.766Z"
+    },
+    {
+      "id": 1,
+      "medicamentoId": 1,
+      "nome": "paracetamol 750",
+      "quantidade": 10,
+      "unidade": "frascos",
+      "tipo": "Cadastro inicial",
+      "observacao": "Primeira entrada no estoque",
+      "usuario": "Almoxarifado",
+      "data": "2026-11-27T14:27:37.965Z"
+    }
+  ]
+}

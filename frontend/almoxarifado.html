@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almoxarifado | Hospital Bellavie</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+:root {
+--purple: #a88b59;
+--purple-dark: #80663c;
+--purple-light: #eee4d1;
+--blue: #cbb58b;
+--blue-dark: #a88b59;
+--blue-light: #e9dfcc;
+--background: #f7f4ed;
+--white: #fffefa;
+--border: #e8dfcf;
+--text: #62594c;
+--muted: #a49a89;
+--gold: #b69a67;
+--gold-dark: #8d754b;
+--cream: #faf8f3;
+}
+
+body {
+font-family: 'Montserrat', sans-serif;
+min-height: 100vh;
+padding: 1px 0 40px;
+background: linear-gradient(135deg, #faf8f3, #f3eee4, #f8f5ed);
+color: var(--text);
+}
+
+/* NAVBAR */
+
+.navbar {
+width: 92%;
+max-width: 1250px;
+min-height: 110px;
+margin: 30px auto;
+padding: 22px 30px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+background: rgba(255,254,250,0.97);
+border: 1px solid var(--border);
+border-radius: 5px;
+box-shadow: 0 12px 35px rgba(117,98,65,0.07);
+}
+
+.nav-brand {
+display: flex;
+align-items: center;
+gap: 16px;
+}
+
+.logo-icon {
+min-width: 58px;
+min-height: 58px;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 12px 18px;
+background: linear-gradient(135deg, #f5efe2, #eee5d4);
+border: 1px solid #e5d8c0;
+border-radius: 5px;
+}
+
+.nav-brand h1 {
+color: var(--gold-dark);
+font-family: 'Cormorant Garamond', serif;
+font-size: 27px;
+font-weight: 700;
+margin-bottom: 6px;
+}
+
+.nav-brand span {
+display: block;
+color: #a39783;
+font-size: 11px;
+letter-spacing: 1.3px;
+line-height: 1.5;
+}
+
+.nav-user {
+display: flex;
+align-items: center;
+gap: 14px;
+}
+
+.user-pill {
+padding: 12px 18px;
+border-radius: 3px;
+background: #f1eadc;
+border: 1px solid #e5dac5;
+color: #806b49;
+font-size: 12px;
+font-weight: 600;
+white-space: nowrap;
+}
+
+/* VOLTAR */
+
+.voltar-inicio {
+display: inline-block;
+margin: 0 4% 20px;
+color: var(--gold-dark);
+font-size: 12px;
+font-weight: 600;
+text-decoration: none;
+transition: 0.2s;
+}
+
+.voltar-inicio:hover {
+color: #59462a;
+text-decoration: underline;
+transform: translateX(-3px);
+}
+
+/* BOTÕES DE NAVEGAÇÃO */
+
+.nav-btn,
+.btn-nav {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 12px 24px;
+border: 1px solid #a88b59;
+border-radius: 3px;
+background: linear-gradient(110deg, #bba477, #a58a5d);
+color: white;
+font-size: 12px;
+font-weight: 600;
+letter-spacing: 0.5px;
+text-decoration: none;
+cursor: pointer;
+box-shadow: 0 4px 12px rgba(145,117,69,0.13);
+transition: all 0.3s ease;
+}
+
+.nav-btn:hover,
+.btn-nav:hover {
+transform: translateY(-2px);
+background: #92774c;
+box-shadow: 0 7px 16px rgba(145,117,69,0.2);
+}
+
+/* ALERTA */
+
+.alerta-estoque {
+width: 92%;
+max-width: 1250px;
+margin: 0 auto 22px;
+padding: 16px 20px;
+background: #f8efdf;
+border: 1px solid #e8d5b3;
+border-left: 4px solid #b88e4e;
+border-radius: 4px;
+color: #80643b;
+line-height: 1.6;
+font-size: 13px;
+gap: 8px;
+}
+
+/* ESTATÍSTICAS */
+
+.stats-bar {
+width: 92%;
+max-width: 1250px;
+display: grid;
+grid-template-columns: repeat(4,minmax(0,1fr));
+gap: 18px;
+margin: 24px auto;
+}
+
+.stat-card,
+.stat-code {
+display: flex;
+align-items: center;
+gap: 15px;
+min-width: 0;
+padding: 22px 18px;
+background: rgba(255,254,250,0.97);
+border: 1px solid var(--border);
+border-radius: 5px;
+box-shadow: 0 5px 20px rgba(117,98,65,0.05);
+transition: 0.2s ease;
+}
+
+.stat-card:hover,
+.stat-code:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 26px rgba(117,98,65,0.1);
+}
+
+.stat-card > div,
+.stat-code > div {
+min-width: 0;
+}
+
+/* ÍCONES */
+
+.stat-icon {
+width: 48px;
+height: 48px;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 5px;
+font-size: 21px;
+}
+
+.stat-icon.purple {
+background: #f0e8d9;
+color: #9b7d4d;
+}
+
+.stat-icon.green {
+background: #e4eee3;
+color: #638568;
+}
+
+.stat-icon.orange,
+.stat-icon.yellow {
+background: #f6ecd9;
+color: #ae874b;
+}
+
+.stat-icon.red {
+background: #f4e3df;
+color: #ad6d61;
+}
+
+/* NÚMEROS */
+
+.stat-value {
+color: var(--gold-dark);
+font-family: 'Cormorant Garamond', serif;
+font-size: 31px;
+font-weight: 700;
+line-height: 1.2;
+overflow-wrap: anywhere;
+}
+
+.stat-label {
+margin-top: 5px;
+color: #a19888;
+font-size: 10px;
+letter-spacing: 0.5px;
+line-height: 1.5;
+}
+
+/* CONTEÚDO */
+
+.container,
+.main-grid {
+width: 92%;
+max-width: 1250px;
+margin: 30px auto;
+}
+
+.main-grid {
+display: grid;
+grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+align-items: start;
+gap: 24px;
+}
+
+/* CARDS */
+
+.card {
+width: 100%;
+min-width: 0;
+overflow: hidden;
+background: rgba(255,254,250,0.98);
+border: 1px solid var(--border);
+border-radius: 5px;
+box-shadow: 0 7px 25px rgba(117,98,65,0.06);
+transition: 0.2s;
+}
+
+.card-header {
+padding: 22px 25px;
+background: linear-gradient(110deg, #f5f0e6, #eee5d6);
+border-bottom: 1px solid var(--border);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 15px;
+}
+
+.card-header h2 {
+color: #806b49;
+font-family: 'Cormorant Garamond', serif;
+font-size: 23px;
+font-weight: 700;
+text-transform: capitalize;
+}
+
+.card-body {
+padding: 25px;
+}
+
+/* ABAS */
+
+.tabs {
+display: flex;
+gap: 8px;
+padding: 5px;
+margin-bottom: 25px;
+background: #f4f0e8;
+border-radius: 4px;
+}
+
+.tab-btn {
+flex: 1;
+padding: 12px 10px;
+border: none;
+border-radius: 3px;
+background: transparent;
+color: #9c927f;
+font-family: 'Montserrat', sans-serif;
+font-size: 11px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+background: linear-gradient(110deg, #bba477, #a58a5d);
+color: white;
+box-shadow: 0 4px 12px rgba(145,117,69,0.15);
+}
+
+.tab-btn:hover:not(.active) {
+background: #eae1d1;
+color: var(--gold-dark);
+}
+
+/* FORMULÁRIOS */
+
+.form-group {
+display: flex;
+flex-direction: column;
+gap: 9px;
+margin-bottom: 20px;
+}
+
+.form-group label {
+color: #766344;
+font-size: 12px;
+font-weight: 700;
+}
+
+.form-group small {
+color: #a49a89;
+font-size: 11px;
+font-weight: 400;
+}
+
+.form-control,
+.form-group input,
+.form-group select,
+#form-control {
+width: 100%;
+min-height: 46px;
+padding: 12px 15px;
+border: 1px solid #e5dccb;
+border-radius: 3px;
+outline: none;
+background: #fcfaf6;
+color: #62594c;
+font-family: 'Montserrat', sans-serif;
+font-size: 12px;
+transition: all 0.25s ease;
+}
+
+.form-control:focus,
+.form-group input:focus,
+.form-group select:focus,
+#form-control:focus {
+border-color: #b69a67;
+background: white;
+box-shadow: 0 0 0 3px rgba(182,154,103,0.12);
+}
+
+.form-control::placeholder,
+.form-group input::placeholder {
+color: #b7ae9e;
+}
+
+/* BOTÕES PRINCIPAIS */
+
+.btn-full-purple {
+width: 100%;
+min-height: 48px;
+padding: 13px 20px;
+border: 1px solid #a88b59;
+border-radius: 3px;
+background: linear-gradient(110deg, #bba477, #a58a5d);
+color: white;
+font-family: 'Montserrat', sans-serif;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 0.5px;
+cursor: pointer;
+box-shadow: 0 5px 14px rgba(145,117,69,0.15);
+transition: all 0.3s ease;
+}
+
+.btn-full-purple:hover {
+transform: translateY(-2px);
+background: linear-gradient(110deg, #a58a5d, #92774c);
+box-shadow: 0 8px 18px rgba(145,117,69,0.2);
+}
+
+.btn-full-purple:active {
+transform: scale(0.98);
+}
+
+/* BOTÕES PEQUENOS */
+
+.btn-sm {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 9px 15px;
+border: none;
+border-radius: 3px;
+color: white;
+font-family: 'Montserrat', sans-serif;
+font-size: 11px;
+font-weight: 700;
+cursor: pointer;
+transition: 0.25s;
+}
+
+.btn-sm:hover {
+transform: translateY(-2px);
+filter: brightness(0.96);
+}
+
+.btn-secondary {
+background: #ad956b;
+}
+
+.btn-success {
+background: #7d9b7b;
+}
+
+.btn-danger {
+background: #bd8176;
+}
+
+/* BUSCA */
+
+.search-bar {
+width: 100%;
+margin-bottom: 18px;
+}
+
+.search-input {
+width: 100%;
+padding: 13px 16px;
+border: 1px solid #e5dccb;
+border-radius: 3px;
+background: #fcfaf6;
+color: var(--text);
+font-family: 'Montserrat', sans-serif;
+font-size: 12px;
+outline: none;
+transition: 0.25s;
+}
+
+.search-input::placeholder {
+color: #b7ae9e;
+}
+
+.search-input:focus {
+border-color: #b69a67;
+background: #fff;
+box-shadow: 0 0 0 3px rgba(182,154,103,0.12);
+}
+
+/* FILTROS */
+
+.filter-chips {
+display: flex;
+flex-wrap: wrap;
+gap: 9px;
+margin-bottom: 20px;
+}
+
+.chip {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 8px 14px;
+border: 1px solid #e5dccb;
+border-radius: 20px;
+background: #f7f3eb;
+color: #8e7956;
+font-family: 'Montserrat', sans-serif;
+font-size: 10px;
+font-weight: 600;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.chip:hover {
+background: #eee5d6;
+}
+
+.chip.active {
+background: linear-gradient(110deg, #bba477, #a58a5d);
+border-color: transparent;
+color: white;
+}
+
+/* TABELA */
+
+.estoque-table {
+width: 100%;
+min-width: 720px;
+border-collapse: collapse;
+border-spacing: 0;
+font-size: 12px;
+}
+
+.estoque-table thead {
+background: #f2ecdf;
+}
+
+.estoque-table th {
+padding: 14px 12px;
+text-align: left;
+color: #806b49;
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.5px;
+white-space: nowrap;
+border-bottom: 1px solid #e5dccb;
+}
+
+.estoque-table td {
+padding: 14px 12px;
+color: #716858;
+border-bottom: 1px solid #f0ebe2;
+vertical-align: middle;
+}
+
+.estoque-table tbody tr {
+transition: 0.2s;
+}
+
+.estoque-table tbody tr:hover {
+background: #faf7f0;
+}
+
+.estoque-table tbody tr:last-child td {
+border-bottom: none;
+}
+
+.med-name {
+color: #65563d;
+font-weight: 700;
+}
+
+.med-cat {
+color: #9d927e;
+font-size: 11px;
+}
+
+/* STATUS ESTOQUE */
+
+.stock-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 7px 11px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 700;
+white-space: nowrap;
+}
+
+.stock-ok {
+background: #e4eee3;
+color: #638568;
+}
+
+.stock-low {
+background: #f6ecd9;
+color: #ae874b;
+}
+
+.stock-critical {
+background: #f4e3df;
+color: #ad6d61;
+}
+
+.stock-empty {
+background: #eee8dc;
+color: #8b795a;
+}
+
+/* AÇÕES */
+
+.action-row {
+display: flex;
+align-items: center;
+justify-content: center;
+flex-wrap: nowrap;
+gap: 10px;
+min-width: 150px;
+}
+
+.estoque-table th:last-child,
+.estoque-table td:last-child {
+min-width: 170px;
+text-align: center;
+white-space: nowrap;
+}
+
+.action-row .btn-sm {
+flex: 0 0 auto;
+min-width: 65px;
+min-height: 36px;
+padding: 9px 12px;
+white-space: nowrap;
+font-size: 11px;
+border-radius: 3px;
+}
+
+/* HISTÓRICO */
+
+#historicoEntradas {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.hist-item {
+display: flex;
+align-items: center;
+gap: 13px;
+padding: 14px;
+border: 1px solid var(--border);
+border-radius: 4px;
+background: #fcfaf6;
+transition: 0.2s;
+}
+
+.hist-item:hover {
+background: #f5f0e6;
+}
+
+.hist-icon {
+width: 43px;
+height: 43px;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 4px;
+font-size: 19px;
+}
+
+.hist-icon.entrada {
+background: #f0e8d9;
+}
+
+.hist-info {
+min-width: 0;
+}
+
+.hist-med {
+color: #806b49;
+font-size: 12px;
+font-weight: 700;
+overflow-wrap: anywhere;
+}
+
+.hist-sub {
+margin-top: 5px;
+color: #a49a89;
+font-size: 10px;
+line-height: 1.8;
+}
+
+/* ESTADO VAZIO */
+
+.empty-state {
+padding: 28px 15px;
+text-align: center;
+color: #aaa08e;
+font-size: 12px;
+}
+
+.empty-icon {
+margin-bottom: 10px;
+font-size: 28px;
+}
+
+/* MODAL */
+
+.modal-overlay {
+position: fixed;
+inset: 0;
+z-index: 1000;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 20px;
+background: rgba(74,64,47,0.42);
+backdrop-filter: blur(5px);
+}
+
+.modal-overlay.open {
+display: flex;
+}
+
+.modalbox {
+width: 100%;
+max-width: 450px;
+padding: 28px;
+background: #fffefa;
+border: 1px solid #e5dccb;
+border-radius: 5px;
+box-shadow: 0 18px 50px rgba(100,80,45,0.17);
+animation: aparecer 0.25s ease;
+}
+
+.modal-tittle {
+padding-bottom: 15px;
+color: #806b49;
+font-family: 'Cormorant Garamond', serif;
+font-size: 25px;
+font-weight: 700;
+border-bottom: 1px solid #e8dfcf;
+}
+
+.modal-actions {
+display: flex;
+gap: 10px;
+margin-top: 20px;
+}
+
+.modal-actions button {
+flex: 1;
+}
+
+@keyframes aparecer {
+from {
+opacity: 0;
+transform: translateY(10px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* TOAST */
+
+.toast {
+position: fixed;
+right: 25px;
+bottom: 25px;
+z-index: 2000;
+max-width: calc(100% - 40px);
+padding: 15px 20px;
+border-radius: 4px;
+background: #92774c;
+color: white;
+font-size: 12px;
+font-weight: 600;
+box-shadow: 0 8px 25px rgba(100,80,45,0.2);
+opacity: 0;
+visibility: hidden;
+transform: translateY(15px);
+transition: 0.3s;
+}
+
+.toast.show {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+
+.toast.success {
+background: #7d9b7b;
+}
+
+.toast.error {
+background: #bd8176;
+}
+
+.toast.warning {
+background: #b88e4e;
+}
+
+/* TABELA COM SCROLL */
+
+.card-body > div[style*="overflow-x"] {
+border-radius: 4px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+.stats-bar {
+grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.navbar {
+padding: 22px;
+}
+
+.main-grid {
+grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 700px) {
+.navbar {
+width: 94%;
+margin: 18px auto;
+padding: 22px 16px;
+flex-direction: column;
+text-align: center;
+gap: 22px;
+}
+
+.nav-brand {
+flex-direction: column;
+text-align: center;
+}
+
+.nav-brand h1 {
+font-size: 23px;
+}
+
+.nav-user {
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.container,
+.main-grid,
+.stats-bar {
+width: 94%;
+}
+
+.stats-bar {
+gap: 12px;
+}
+
+.stat-card,
+.stat-code {
+padding: 16px 12px;
+gap: 10px;
+}
+
+.stat-icon {
+width: 40px;
+height: 40px;
+font-size: 18px;
+}
+
+.stat-value {
+font-size: 25px;
+}
+
+.stat-label {
+font-size: 10px;
+}
+
+.card-body {
+padding: 18px;
+}
+
+.card-header {
+padding: 18px;
+}
+
+.card-header h2 {
+font-size: 21px;
+}
+
+.estoque-table {
+min-width: 720px;
+}
+
+.action-row {
+gap: 8px;
+}
+}
+
+@media (max-width: 420px) {
+.stats-bar {
+grid-template-columns: 1fr;
+}
+
+.stat-card,
+.stat-code {
+padding: 18px;
+}
+
+.user-pill,
+.btn-nav,
+.nav-btn {
+padding: 11px 17px;
+}
+
+.tabs {
+flex-direction: column;
+}
+
+.tab-btn {
+width: 100%;
+}
+
+.card-header h2 {
+font-size: 19px;
+}
+
+.modalbox {
+padding: 22px;
+}
+
+.modal-actions {
+flex-direction: column;
+}
+
+.toast {
+left: 20px;
+right: 20px;
+bottom: 20px;
+max-width: unset;
+text-align: center;
+}
+}
+</style>
+</head>
+
+<body>
+<a href="index.html" class="voltar-inicio">← Voltar ao início</a>
+
+<header class="navbar">
+<div class="nav-brand">
+<div class="logo-icon">
+<div>
+<h1> Bellavie Hospital - Almoxarifado</h1>
+<span>Gestão de entrada e controle de estoque</span>
+</div>
+</div>
+</div>
+
+<div class="nav-user">
+<span class="user-pill" id="nomeUsuario">Almoxarifado</span>
+<a href="index.html" class="nav-btn">Sair</a>
+</div>
+</header>
+
+<!-- ALERTA -->
+<div class="alerta-estoque" id="alertaEstoque" style="display:none;">
+⚠️ <strong>Alerta</strong>
+<span id="alertaTexto"></span>
+</div>
+
+<!-- ESTATÍSTICAS -->
+<div class="stats-bar">
+<div class="stat-code">
+<div class="stat-icon purple">📦</div>
+<div>
+<div class="stat-value" id="statItens">-</div>
+<div class="stat-label">Tipos Cadastrados</div>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon green">🟢</div>
+<div>
+<div class="stat-value" id="statOk">-</div>
+<div class="stat-label">Estoque normal</div>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon yellow">🟡</div>
+<div>
+<div class="stat-value" id="statBaixo">-</div>
+<div class="stat-label">Estoque baixo (MENOR QUE 10)</div>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon red">🔴</div>
+<div>
+<div class="stat-value" id="statZerado">-</div>
+<div class="stat-label">Estoque esgotado</div>
+</div>
+</div>
+</div>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<div class="main-grid">
+
+<!-- COLUNA ESQUERDA -->
+<div>
+
+<!-- ENTRADA -->
+<div class="card">
+<div class="card-header">
+<h2>Entrada de medicamentos</h2>
+</div>
+
+<div class="card-body">
+
+<div class="tabs">
+<button class="tab-btn active" id="tabNovo" onclick="setTab('novo')">
+Novo Medicamento
+</button>
+
+<button class="tab-btn" id="tabRepor" onclick="setTab('repor')">
+Repor Existente
+</button>
+</div>
+
+<!-- CADASTRAR NOVO -->
+<div id="painelNovo">
+
+<div class="form-group">
+<label for="emNome">Nome do Medicamento</label>
+<input type="text" id="emNome" class="form-control"
+placeholder="Ex: Paracetamol 750mg" autocomplete="off">
+</div>
+
+<div class="form-group">
+<label for="emQtd">Quantidade <small>(unidade a adicionar)</small></label>
+<input type="number" id="emQtd" class="form-control" value="10" min="1">
+</div>
+
+<div class="form-group">
+<label for="emUnidade">Tipos de unidades</label>
+<select id="emUnidade" class="form-control">
+<option value="comprimidos">Comprimidos</option>
+<option value="cápsulas">Cápsulas</option>
+<option value="frascos">Frascos</option>
+<option value="ampolas">Ampolas</option>
+<option value="saches">Sachês</option>
+<option value="unidades">Unidades</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="emCategoria">Categoria Farmacológica</label>
+<select name="emCategoria" id="emCategoria" class="form-control">
+<option value="Analgésico/Antipirético">Analgésico/Antipirético</option>
+<option value="Antibiótico">Antibiótico</option>
+<option value="Anti-inflamatorio">Anti-inflamatório</option>
+<option value="Antialergico">Antialérgico</option>
+<option value="Protetor Gástrico">Protetor Gástrico</option>
+<option value="Antiespasmódico">Antiespasmódico</option>
+<option value="Antiemético">Antiemético</option>
+<option value="Solução">Solução</option>
+<option value="Vitamina/Suplemento">Vitamina/Suplemento</option>
+<option value="Geral">Geral</option>
+</select>
+</div>
+
+<button class="btn-full-purple" onclick="darEntrada()">
+Registrar entrada no estoque
+</button>
+</div>
+
+<!-- REPOR EXISTENTE -->
+<div id="painelRepor" style="display:none;">
+<div class="form-group">
+<label for="selReporMed">Selecionar Medicamentos</label>
+<select id="selReporMed" class="form-control">
+<option value="">-- Selecione --</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="reporQtd">Quantidade a Adicionar</label>
+<input type="number" id="reporQtd" class="form-control" value="10" min="1">
+</div>
+
+<div class="form-group">
+<label for="reporObs">Observação <small>(opcional)</small></label>
+<input type="text" id="reporObs" class="form-control"
+placeholder="Ex: Nota fiscal NF-001">
+</div>
+
+<button class="btn-full-purple" onclick="reporEstoque()">
+Adicionar ao Estoque Existente
+</button>
+</div>
+
+</div>
+</div>
+
+<!-- HISTÓRICO -->
+<div class="card" style="margin-top:20px;">
+<div class="card-header">
+<h2>Últimas Entradas Registradas</h2>
+</div>
+<div class="card-body" id="historicoEntradas">
+<div class="empty-state">
+<p>Nenhuma entrada registrada ainda</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- COLUNA DIREITA: ESTOQUE ATUAL -->
+<div>
+<div class="card">
+<div class="card-header">
+<h2>Estoque Atual de Medicamentos</h2>
+<button class="btn-sm btn-secondary" onclick="carregarEstoque()">Atualizar</button>
+</div>
+
+<div class="card-body">
+<div class="search-bar">
+<input type="text" class="search-input" id="buscaMed"
+placeholder="Buscar medicamento..." oninput="filtrarTabela()">
+</div>
+
+<div class="filter-chips" id="filterChips">
+<span class="chip active">Todos</span>
+</div>
+
+<div style="overflow-x:auto">
+<table class="estoque-table">
+<thead>
+<tr>
+<th>Medicamento</th>
+<th>Categoria</th>
+<th>Disponível</th>
+<th>Unidade</th>
+<th style="text-align:right;">Ações</th>
+</tr>
+</thead>
+
+<tbody id="tabelaEstoque">
+<tr>
+<td colspan="5">
+<div class="empty-state">
+<div class="empty-icon">⏳</div>
+<p>Carregando...</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalEditar">
+<div class="modalbox">
+<div class="modal-tittle">✏️ Editar Estoque</div>
+
+<div class="form-group">
+<label id="modalMedNome" style="font-size:15px; color:var(--dark); margin-top:12px; display:block;"></label>
+<label>Quantidade a adicionar (Negativo para remover):</label>
+<input type="number" id="modalQtd" class="form-control" value="10">
+</div>
+
+<div class="modal-actions">
+<button class="btn-sm btn-secondary" style="padding:11px;" onclick="fecharModal()">Cancelar</button>
+<button class="btn-sm btn-success" style="padding:11px; flex:2;" onclick="confirmarEdicao()">✅ Confirmar</button>
+</div>
+</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let estoqueGlobal = [];
+let historicoEntradas = [];
+let filtroAtivo = 'todos';
+let editandoId = null;
+
+const usuario = JSON.parse(
+localStorage.getItem('hospital_user') || '{}'
+);
+
+if (usuario.nome || usuario.usuario) {
+document.getElementById('nomeUsuario').textContent =
+'📦 ' + (usuario.nome || usuario.usuario);
+}
+
+// MENSAGENS
+function showToast(msg, tipo = 'success') {
+const t = document.getElementById('toast');
+t.textContent = msg;
+t.className = 'toast ' + tipo + ' show';
+
+setTimeout(() => {
+t.className = 'toast';
+}, 3500);
+}
+
+// COMUNICAÇÃO COM O SERVIDOR
+async function api(url, options = {}) {
+const response = await fetch(url, {
+...options,
+headers: {
+'Content-Type': 'application/json',
+...(options.headers || {})
+}
+});
+
+let data = {};
+
+try {
+data = await response.json();
+} catch {
+throw new Error('Resposta inválida do servidor.');
+}
+
+if (!response.ok) {
+throw new Error(
+data.erro || data.message || 'Erro na operação.'
+);
+}
+
+return data;
+}
+
+// ABAS
+function setTab(tab) {
+document.getElementById('painelNovo').style.display =
+tab === 'novo' ? 'block' : 'none';
+
+document.getElementById('painelRepor').style.display =
+tab === 'repor' ? 'block' : 'none';
+
+document.getElementById('tabNovo').classList.toggle(
+'active', tab === 'novo'
+);
+
+document.getElementById('tabRepor').classList.toggle(
+'active', tab === 'repor'
+);
+
+if (tab === 'repor') {
+preencherSelectRepor();
+}
+}
+
+// CARREGAR ESTOQUE
+async function carregarEstoque() {
+try {
+const data = await api('/estoque');
+
+estoqueGlobal = Array.isArray(data) ? data : [];
+
+atualizarStats();
+renderizarFiltros();
+filtrarTabela();
+verificarAlertas();
+preencherSelectRepor();
+
+} catch (e) {
+showToast(
+'Erro ao carregar estoque: ' + e.message,
+'error'
+);
+}
+}
+
+// ESTATÍSTICAS
+function atualizarStats() {
+document.getElementById('statItens').textContent =
+estoqueGlobal.length;
+
+document.getElementById('statOk').textContent =
+estoqueGlobal.filter(m => Number(m.quantidade) > 10).length;
+
+document.getElementById('statBaixo').textContent =
+estoqueGlobal.filter(m =>
+Number(m.quantidade) > 0 &&
+Number(m.quantidade) <= 10
+).length;
+
+document.getElementById('statZerado').textContent =
+estoqueGlobal.filter(m =>
+Number(m.quantidade) <= 0
+).length;
+}
+
+// ALERTAS
+function verificarAlertas() {
+const baixos = estoqueGlobal.filter(m =>
+Number(m.quantidade) > 0 &&
+Number(m.quantidade) <= 10
+);
+
+const zerados = estoqueGlobal.filter(m =>
+Number(m.quantidade) <= 0
+);
+
+const el = document.getElementById('alertaEstoque');
+const texto = document.getElementById('alertaTexto');
+
+let msgs = [];
+
+if (zerados.length) {
+msgs.push(
+zerados.length + ' medicamento(s) esgotado(s)'
+);
+}
+
+if (baixos.length) {
+msgs.push(
+baixos.length + ' medicamento(s) com estoque baixo'
+);
+}
+
+if (msgs.length) {
+texto.textContent = msgs.join(' • ');
+el.style.display = 'flex';
+} else {
+el.style.display = 'none';
+}
+}
+
+// FILTROS
+function renderizarFiltros() {
+const cats = [
+...new Set(
+estoqueGlobal
+.map(m => m.categoria)
+.filter(Boolean)
+)
+].sort();
+
+const el = document.getElementById('filterChips');
+el.innerHTML = '';
+
+[['todos', 'Todos'], ...cats.map(c => [c, c])]
+.forEach(([cat, label]) => {
+
+const chip = document.createElement('span');
+
+chip.className =
+'chip' + (filtroAtivo === cat ? ' active' : '');
+
+chip.textContent = label;
+chip.onclick = () => setFiltro(cat);
+
+el.appendChild(chip);
+});
+}
+
+function setFiltro(cat) {
+filtroAtivo = cat;
+renderizarFiltros();
+filtrarTabela();
+}
+
+function filtrarTabela() {
+const busca = (
+document.getElementById('buscaMed').value || ''
+).trim().toLowerCase();
+
+const arr = estoqueGlobal.filter(m =>
+(filtroAtivo === 'todos' ||
+m.categoria === filtroAtivo) &&
+(`${m.nome || ''} ${m.categoria || ''}`)
+.toLowerCase()
+.includes(busca)
+);
+
+renderizarTabela(arr);
+}
+
+// SEGURANÇA DE TEXTO
+function esc(s) {
+return String(s ?? '').replace(/[&<>"']/g, c => ({
+'&': '&amp;',
+'<': '&lt;',
+'>': '&gt;',
+'"': '&quot;',
+"'": '&#39;'
+})[c]);
+}
+
+// CORES DO ESTOQUE
+function stockClass(q) {
+if (q <= 0) return 'stock-empty';
+if (q <= 5) return 'stock-critical';
+if (q <= 10) return 'stock-low';
+return 'stock-ok';
+}
+
+function stockIcon(q) {
+if (q <= 0) return '⚪';
+if (q <= 5) return '🔴';
+if (q <= 10) return '🟡';
+return '🟢';
+}
+
+// TABELA
+function renderizarTabela(data) {
+const body = document.getElementById('tabelaEstoque');
+
+if (!data.length) {
+body.innerHTML = `
+<tr>
+<td colspan="5">
+<div class="empty-state">
+Nenhum medicamento encontrado.
+</div>
+</td>
+</tr>
+`;
+return;
+}
+
+body.innerHTML = data.map(m => `
+<tr>
+<td>
+<div class="med-name">${esc(m.nome)}</div>
+</td>
+
+<td>
+<div class="med-cat">
+${esc(m.categoria || '-')}
+</div>
+</td>
+
+<td>
+<span class="stock-badge ${stockClass(Number(m.quantidade))}">
+${stockIcon(Number(m.quantidade))}
+${Number(m.quantidade) || 0}
+</span>
+</td>
+
+<td>${esc(m.unidade || '-')}</td>
+
+<td>
+<div class="action-row">
+<button class="btn-sm btn-success"
+onclick="abrirModalEditar(${Number(m.id)})">
+Editar
+</button>
+
+<button class="btn-sm btn-danger"
+onclick="removerMedicamento(${Number(m.id)})">
+Excluir
+</button>
+</div>
+</td>
+</tr>
+`).join('');
+}
+
+// CADASTRAR NOVO MEDICAMENTO
+async function darEntrada() {
+const nome = document.getElementById('emNome').value.trim();
+const qtd = Number(document.getElementById('emQtd').value);
+const unidade = document.getElementById('emUnidade').value;
+const categoria = document.getElementById('emCategoria').value;
+
+if (!nome) {
+showToast('Digite o nome do medicamento.', 'warning');
+return;
+}
+
+if (!Number.isInteger(qtd) || qtd <= 0) {
+showToast('Quantidade inválida.', 'warning');
+return;
+}
+
+try {
+const data = await api('/estoque', {
+method: 'POST',
+body: JSON.stringify({
+nome,
+quantidade: qtd,
+unidade,
+categoria,
+usuario: usuario.nome || usuario.usuario || 'Almoxarifado'
+})
+});
+
+document.getElementById('emNome').value = '';
+document.getElementById('emQtd').value = '10';
+
+await Promise.all([
+carregarEstoque(),
+carregarHistorico()
+]);
+
+showToast(data.mensagem || 'Medicamento cadastrado!', 'success');
+
+} catch (e) {
+showToast(e.message, 'error');
+}
+}
+
+// PREENCHER SELECT DE REPOSIÇÃO
+function preencherSelectRepor() {
+const sel = document.getElementById('selReporMed');
+
+if (!sel) return;
+
+const selecionado = sel.value;
+
+sel.innerHTML = '<option value="">-- Selecione --</option>';
+
+estoqueGlobal.forEach(m => {
+const opt = document.createElement('option');
+
+opt.value = m.id;
+
+opt.textContent =
+`${m.nome} (atual: ${m.quantidade} ${m.unidade})`;
+
+sel.appendChild(opt);
+});
+
+if (estoqueGlobal.some(m => String(m.id) === selecionado)) {
+sel.value = selecionado;
+}
+}
+
+// REPOR MEDICAMENTO EXISTENTE
+async function reporEstoque() {
+const id = document.getElementById('selReporMed').value;
+const qtd = Number(document.getElementById('reporQtd').value);
+const observacao = document.getElementById('reporObs').value.trim();
+
+if (!id) {
+showToast('Selecione um medicamento.', 'warning');
+return;
+}
+
+if (!Number.isInteger(qtd) || qtd <= 0) {
+showToast('Quantidade inválida.', 'warning');
+return;
+}
+
+try {
+const data = await api(`/estoque/${id}/entrada`, {
+method: 'POST',
+body: JSON.stringify({
+quantidade: qtd,
+observacao,
+usuario: usuario.nome || usuario.usuario || 'Almoxarifado'
+})
+});
+
+document.getElementById('reporQtd').value = '10';
+document.getElementById('reporObs').value = '';
+
+await Promise.all([
+carregarEstoque(),
+carregarHistorico()
+]);
+
+showToast(data.mensagem || 'Reposição realizada!', 'success');
+
+} catch (e) {
+showToast(e.message, 'error');
+}
+}
+
+// MODAL DE EDIÇÃO
+function abrirModalEditar(id) {
+const med = estoqueGlobal.find(m => Number(m.id) === Number(id));
+
+if (!med) {
+showToast('Medicamento não encontrado.', 'error');
+return;
+}
+
+editandoId = id;
+
+document.getElementById('modalMedNome').textContent =
+`💊 ${med.nome} — Estoque atual: ${med.quantidade}`;
+
+document.getElementById('modalQtd').value = '0';
+
+document.getElementById('modalEditar').classList.add('open');
+}
+
+function fecharModal() {
+document.getElementById('modalEditar').classList.remove('open');
+editandoId = null;
+}
+
+// CONFIRMAR EDIÇÃO
+async function confirmarEdicao() {
+const qtd = Number(document.getElementById('modalQtd').value);
+
+if (!Number.isInteger(qtd) || qtd === 0) {
+showToast('Informe um ajuste inteiro diferente de zero.', 'warning');
+return;
+}
+
+try {
+const data = await api(`/estoque/${editandoId}`, {
+method: 'PATCH',
+body: JSON.stringify({
+ajuste: qtd,
+usuario: usuario.nome || usuario.usuario || 'Almoxarifado'
+})
+});
+
+fecharModal();
+
+await Promise.all([
+carregarEstoque(),
+carregarHistorico()
+]);
+
+showToast(data.mensagem || 'Estoque atualizado!', 'success');
+
+} catch (e) {
+showToast(e.message, 'error');
+}
+}
+
+// EXCLUIR MEDICAMENTO
+async function removerMedicamento(id) {
+const med = estoqueGlobal.find(m => Number(m.id) === Number(id));
+
+if (!med) return;
+
+if (!confirm(
+`Tem certeza que deseja excluir "${med.nome}" do estoque?`
+)) return;
+
+try {
+const data = await api(`/estoque/${id}`, {
+method: 'DELETE'
+});
+
+await Promise.all([
+carregarEstoque(),
+carregarHistorico()
+]);
+
+showToast(data.mensagem || 'Medicamento removido!', 'success');
+
+} catch (e) {
+showToast(e.message, 'error');
+}
+}
+
+// HISTÓRICO PERSISTENTE
+async function carregarHistorico() {
+try {
+const data = await api('/estoque/historico');
+
+historicoEntradas = Array.isArray(data) ? data : [];
+
+renderizarHistorico();
+
+} catch (e) {
+console.error('Erro ao carregar histórico:', e);
+}
+}
+
+// FORMATAR DATA
+function formatarData(data) {
+if (!data) return '';
+
+const d = new Date(data);
+
+if (isNaN(d.getTime())) return '';
+
+return d.toLocaleString('pt-BR');
+}
+
+// RENDERIZAR HISTÓRICO
+function renderizarHistorico() {
+const div = document.getElementById('historicoEntradas');
+
+if (!historicoEntradas.length) {
+div.innerHTML = `
+<div class="empty-state">
+<div class="empty-icon">📋</div>
+<p>Nenhuma entrada registrada ainda.</p>
+</div>
+`;
+return;
+}
+
+div.innerHTML = historicoEntradas.slice(0, 15).map(h => {
+const tipo = h.tipo || 'Entrada';
+const entrada = !/saída|exclusão/i.test(tipo);
+
+return `
+<div class="hist-item">
+<div class="hist-icon entrada">
+${entrada ? '📥' : '📤'}
+</div>
+
+<div class="hist-info">
+<div class="hist-med">${esc(h.nome)}</div>
+
+<div class="hist-sub">
+${esc(tipo)}
+• Quantidade: ${Number(h.quantidade) || 0}
+${esc(h.unidade || '')}
+<br>
+📅 ${esc(formatarData(h.data))}
+• 👤 ${esc(h.usuario || 'Almoxarifado')}
+</div>
+</div>
+</div>
+`;
+}).join('');
+}
+
+// FECHAR MODAL CLICANDO FORA
+document.getElementById('modalEditar').addEventListener('click', function(e) {
+if (e.target === this) {
+fecharModal();
+}
+});
+
+// INICIALIZAÇÃO
+async function iniciarAlmoxarifado() {
+await Promise.all([
+carregarEstoque(),
+carregarHistorico()
+]);
+}
+
+iniciarAlmoxarifado();
+
+// ATUALIZAÇÃO AUTOMÁTICA
+setInterval(() => {
+carregarEstoque();
+carregarHistorico();
+}, 30000);
+</script>
+
+</body>
+</html>
+

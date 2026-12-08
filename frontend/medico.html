@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Médico</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+:root {
+--gold: #b99a62;
+--gold-dark: #967747;
+--gold-light: #e8dcc4;
+--cream: #f8f5ef;
+--ivory: #fffdf9;
+--text: #51483d;
+--muted: #938779;
+--border: #e9e1d4;
+}
+
+body {
+min-height: 100vh;
+padding: 35px 20px;
+background:
+radial-gradient(circle at top right, #eee5d5 0, transparent 35%),
+var(--cream);
+font-family: 'Montserrat', sans-serif;
+color: var(--text);
+}
+
+.container {
+width: 100%;
+max-width: 1150px;
+margin: 0 auto;
+padding: 35px;
+background: var(--ivory);
+border: 1px solid var(--border);
+border-radius: 18px;
+box-shadow: 0 12px 35px rgba(100, 78, 45, 0.08);
+}
+
+.voltar {
+display: inline-block;
+margin-bottom: 22px;
+color: var(--gold-dark);
+text-decoration: none;
+font-size: 13px;
+font-weight: 600;
+transition: 0.2s;
+}
+
+.voltar:hover {
+color: var(--gold);
+transform: translateX(-3px);
+}
+
+.cabecalho {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
+margin-bottom: 28px;
+padding-bottom: 20px;
+border-bottom: 1px solid var(--border);
+}
+
+.cabecalho h2,
+.container > h2,
+.container > h3 {
+color: var(--gold-dark);
+font-family: 'Cormorant Garamond', serif;
+font-weight: 700;
+}
+
+.cabecalho h2 {
+font-size: 34px;
+}
+
+.container > h2 {
+margin-bottom: 18px;
+font-size: 29px;
+}
+
+.container > h3 {
+margin-bottom: 12px;
+font-size: 27px;
+}
+
+.btn-abrir-tv,
+.btn-atender,
+.btn-salvar,
+.btn-chamar-tv {
+border: none;
+border-radius: 9px;
+padding: 12px 17px;
+cursor: pointer;
+font-family: 'Montserrat', sans-serif;
+font-size: 12px;
+font-weight: 600;
+transition: 0.2s;
+}
+
+.btn-abrir-tv {
+background: var(--gold-light);
+color: var(--gold-dark);
+}
+
+.btn-abrir-tv:hover {
+background: #dfcfb0;
+transform: translateY(-2px);
+}
+
+.btn-atender,
+.btn-salvar {
+background: var(--gold);
+color: white;
+}
+
+.btn-atender:hover,
+.btn-salvar:hover {
+background: var(--gold-dark);
+transform: translateY(-2px);
+}
+
+.btn-chamar-tv {
+background: #eee8dc;
+color: #79684d;
+margin: 10px 6px 0 0;
+}
+
+.btn-chamar-tv:hover {
+background: #e3d8c5;
+transform: translateY(-2px);
+}
+
+button:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+transform: none !important;
+}
+
+.consultorio-input {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 12px;
+margin-bottom: 30px;
+padding: 18px;
+border-radius: 12px;
+background: #f8f4ec;
+border: 1px solid var(--border);
+}
+
+.consultorio-input label {
+font-weight: 600;
+color: var(--gold-dark);
+font-size: 13px;
+}
+
+.consultorio-input input {
+width: 70px;
+padding: 10px;
+text-align: center;
+border: 1px solid #dfd1b8;
+border-radius: 8px;
+background: white;
+color: var(--text);
+font: inherit;
+}
+
+.consultorio-input input:focus {
+outline: none;
+border-color: var(--gold);
+box-shadow: 0 0 0 3px #eee4d1;
+}
+
+#triagens {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+gap: 18px;
+margin: 22px 0;
+}
+
+.card-paciente {
+padding: 22px;
+background: #fffefa;
+border: 1px solid var(--border);
+border-left: 4px solid var(--gold);
+border-radius: 13px;
+box-shadow: 0 5px 16px rgba(100, 78, 45, 0.05);
+overflow-wrap: anywhere;
+transition: 0.2s;
+}
+
+.card-paciente:hover {
+box-shadow: 0 8px 22px rgba(100, 78, 45, 0.1);
+transform: translateY(-3px);
+}
+
+.card-paciente h3 {
+color: var(--gold-dark);
+margin: 0 0 15px;
+font-family: 'Cormorant Garamond', serif;
+font-size: 24px;
+}
+
+.card-paciente p {
+margin: 11px 0;
+color: var(--text);
+font-size: 12px;
+line-height: 1.7;
+}
+
+.card-paciente strong {
+color: var(--gold-dark);
+}
+
+.risco {
+display: inline-block;
+padding: 5px 11px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 700;
+background: #eee8dc;
+color: #79684d;
+}
+
+.risco.vermelho {
+background: #f8e1df;
+color: #a34c43;
+}
+
+.risco.amarelo {
+background: #f7edcf;
+color: #96732c;
+}
+
+.risco.verde {
+background: #e4eddf;
+color: #58734e;
+}
+
+.consulta-form {
+max-width: 680px;
+margin: 24px auto;
+padding: 28px;
+display: flex;
+flex-direction: column;
+gap: 13px;
+background: #fffefa;
+border: 1px solid var(--border);
+border-radius: 15px;
+box-shadow: 0 5px 18px rgba(100, 78, 45, 0.06);
+}
+
+.consulta-form label {
+font-weight: 600;
+color: var(--gold-dark);
+font-size: 12px;
+margin-top: 5px;
+}
+
+.consulta-form input,
+.consulta-form select,
+.consulta-form textarea {
+width: 100%;
+padding: 13px;
+border: 1px solid #e4dac8;
+border-radius: 9px;
+background: #fcfaf6;
+color: var(--text);
+font-family: 'Montserrat', sans-serif;
+font-size: 12px;
+transition: 0.2s;
+}
+
+.consulta-form input:focus,
+.consulta-form select:focus,
+.consulta-form textarea:focus {
+outline: none;
+border-color: var(--gold);
+box-shadow: 0 0 0 3px #eee5d4;
+}
+
+.consulta-form input::placeholder,
+.consulta-form textarea::placeholder {
+color: #aaa092;
+}
+
+.consulta-form textarea {
+min-height: 110px;
+resize: vertical;
+}
+
+.btn-salvar {
+margin-top: 10px;
+padding: 14px;
+font-size: 13px;
+}
+
+.mensagem-vazia {
+padding: 28px;
+text-align: center;
+color: var(--muted);
+background: #f8f5ef;
+border: 1px dashed var(--border);
+border-radius: 12px;
+grid-column: 1 / -1;
+font-size: 13px;
+}
+
+hr {
+border: none;
+border-top: 1px solid var(--border);
+margin: 32px 0;
+}
+
+@media (max-width: 600px) {
+body {
+padding: 18px 12px;
+}
+
+.container {
+padding: 22px 16px;
+}
+
+.cabecalho {
+align-items: flex-start;
+}
+
+.cabecalho h2 {
+font-size: 29px;
+}
+
+.btn-abrir-tv {
+width: 100%;
+}
+
+.consulta-form {
+padding: 18px;
+}
+
+.consultorio-input {
+align-items: flex-start;
+}
+
+#triagens {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a href="index.html" class="voltar">← Voltar para o início</a>
+
+<header class="cabecalho">
+<h2>🩺 Painel Médico</h2>
+
+<button
+type="button"
+class="btn-abrir-tv"
+onclick="window.open('tv.html', '_blank')"
+>
+📺 Abrir tela da TV
+</button>
+</header>
+
+<div class="consultorio-input">
+<label for="consultorio-num">Meu consultório:</label>
+<input type="text" id="consultorio-num" value="01">
+<span style="color:#796f60;font-size:12px">
+Número do consultório para as chamadas.
+</span>
+</div>
+
+<h2>Pacientes aguardando consulta</h2>
+
+<div id="triagens">
+<p>Carregando pacientes...</p>
+</div>
+
+<hr>
+
+<h3>Consulta médica</h3>
+
+<form id="form-consulta" class="consulta-form">
+<label for="paciente">Paciente selecionado</label>
+<input
+id="paciente"
+placeholder="Selecione um paciente em Atender"
+readonly
+>
+
+<label for="diagnostico">Diagnóstico</label>
+<input id="diagnostico" placeholder="Informe o diagnóstico">
+
+<label for="medicacao">Medicação</label>
+<select id="medicacao" required>
+<option value="">Selecione a medicação</option>
+</select>
+
+<label for="obs">Observações</label>
+<textarea id="obs" placeholder="Observações da consulta"></textarea>
+
+<button type="submit" class="btn-salvar" id="btn-salvar">
+Salvar consulta
+</button>
+</form>
+
+</div>
+
+<script>
+let triagensCarregadas = [];
+let pacienteSelecionado = null;
+let salvando = false;
+
+// =====================================
+// CARREGAR PACIENTES
+// =====================================
+async function carregar() {
+const div = document.getElementById("triagens");
+
+try {
+const resposta = await fetch("/triagens", {
+cache: "no-store"
+});
+
+if (!resposta.ok) {
+throw new Error("Não foi possível carregar as triagens.");
+}
+
+const data = await resposta.json();
+
+if (!Array.isArray(data)) {
+throw new Error("A lista de triagens é inválida.");
+}
+
+triagensCarregadas = data;
+
+// Limpa a seleção somente se a triagem não existir mais.
+if (
+pacienteSelecionado &&
+!data.some(t => t.id === pacienteSelecionado.id)
+) {
+limparFormulario();
+}
+
+div.innerHTML = "";
+
+if (data.length === 0) {
+div.innerHTML = `
+<p class="mensagem-vazia">
+💜 Não há pacientes aguardando consulta.
+</p>
+`;
+return;
+}
+
+data.forEach((t, index) => {
+const card = document.createElement("article");
+card.className = "card-paciente";
+
+const titulo = document.createElement("h3");
+titulo.textContent = t.nome || "Paciente sem nome";
+card.appendChild(titulo);
+
+function adicionarTexto(rotulo, valor) {
+const p = document.createElement("p");
+const strong = document.createElement("strong");
+
+strong.textContent = rotulo + ": ";
+p.appendChild(strong);
+p.appendChild(
+document.createTextNode(String(valor))
+);
+
+card.appendChild(p);
+}
+
+adicionarTexto(
+"Sintoma",
+t.sintoma || "Não informado"
+);
+
+adicionarTexto(
+"Temperatura",
+t.temperatura != null
+? t.temperatura + " °C"
+: "Não informada"
+);
+
+const risco = document.createElement("p");
+const etiqueta = document.createElement("span");
+
+etiqueta.className =
+"risco " + String(t.risco || "").toLowerCase();
+
+etiqueta.textContent = t.risco || "Não informado";
+risco.appendChild(etiqueta);
+card.appendChild(risco);
+
+adicionarTexto(
+"Alergia",
+t.alergia || "Nenhuma"
+);
+
+adicionarTexto(
+"Observação",
+t.observacao || "Nenhuma"
+);
+
+// BOTÃO ATENDER
+const botao = document.createElement("button");
+botao.type = "button";
+botao.className = "btn-atender";
+
+const selecionado =
+pacienteSelecionado &&
+pacienteSelecionado.id === t.id;
+
+botao.textContent = selecionado
+? "Paciente selecionado"
+: "Atender";
+
+botao.disabled = Boolean(selecionado) || salvando;
+
+botao.addEventListener("click", () => {
+selecionar(index);
+});
+
+// BOTÃO CHAMAR NA TV
+const botaoTV = document.createElement("button");
+botaoTV.type = "button";
+botaoTV.className = "btn-chamar-tv";
+botaoTV.textContent = "📺 Chamar na TV";
+botaoTV.disabled = salvando;
+
+botaoTV.addEventListener("click", () => {
+chamarNaTV(t, botaoTV);
+});
+
+card.appendChild(botao);
+card.appendChild(botaoTV);
+div.appendChild(card);
+});
+
+} catch (erro) {
+console.error("Erro ao carregar pacientes:", erro);
+
+div.innerHTML = `
+<p class="mensagem-vazia">
+Não foi possível carregar os pacientes.
+Confira se o servidor está funcionando.
+</p>
+`;
+}
+}
+
+// =====================================
+// CHAMAR PACIENTE NA TV
+// Usa a rota existente no server.js
+// =====================================
+async function chamarNaTV(paciente, botao) {
+if (!paciente || !paciente.nome) {
+alert("Não foi possível identificar o paciente.");
+return;
+}
+
+const consultorio = document
+.getElementById("consultorio-num")
+.value.trim();
+
+if (!consultorio) {
+alert("Informe o número do consultório.");
+return;
+}
+
+const textoOriginal = botao.textContent;
+
+botao.disabled = true;
+botao.textContent = "Chamando...";
+
+try {
+const resposta = await fetch("/tv/chamar", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+paciente: paciente.nome,
+localTipo: "CONSULTÓRIO",
+localNumero: consultorio
+})
+});
+
+const resultado = await resposta.json();
+
+if (!resposta.ok) {
+throw new Error(
+resultado.erro || "Não foi possível chamar na TV."
+);
+}
+
+alert(
+"✅ Chamada enviada com sucesso!\n\n" +
+"Paciente: " + paciente.nome + "\n" +
+"Consultório: " + consultorio
+);
+
+} catch (erro) {
+console.error("Erro ao chamar paciente na TV:", erro);
+
+alert(
+"Não foi possível chamar o paciente.\n\n" +
+"Confira se o servidor está funcionando."
+);
+
+} finally {
+botao.disabled = salvando;
+botao.textContent = textoOriginal;
+}
+}
+
+// =====================================
+// SELECIONAR PACIENTE
+// =====================================
+function selecionar(index) {
+if (salvando) return;
+
+const triagem = triagensCarregadas[index];
+
+if (!triagem) {
+alert("Paciente não encontrado. Atualize a lista.");
+return;
+}
+
+pacienteSelecionado = triagem;
+
+document.getElementById("paciente").value =
+triagem.nome || "";
+
+document.getElementById("obs").value =
+triagem.observacao || "";
+
+carregar();
+
+if (
+triagem.alergia &&
+triagem.alergia.trim().toLowerCase() !== "nenhuma"
+) {
+alert(
+"⚠️ Atenção! Alergia informada: " +
+triagem.alergia
+);
+}
+}
+
+// =====================================
+// LIMPAR FORMULÁRIO
+// =====================================
+function limparFormulario() {
+pacienteSelecionado = null;
+
+document.getElementById("paciente").value = "";
+document.getElementById("diagnostico").value = "";
+document.getElementById("medicacao").value = "";
+document.getElementById("obs").value = "";
+}
+
+// =====================================
+// CARREGAR MEDICAÇÕES
+// =====================================
+async function carregarMedicacoes() {
+const select = document.getElementById("medicacao");
+
+try {
+const resposta = await fetch("/lista-medicacoes");
+
+if (!resposta.ok) {
+throw new Error("Falha ao carregar medicações.");
+}
+
+const medicacoes = await resposta.json();
+
+select.innerHTML =
+'<option value="">Selecione a medicação</option>';
+
+medicacoes.forEach(med => {
+const option = document.createElement("option");
+option.value = med;
+option.textContent = med;
+select.appendChild(option);
+});
+
+} catch (erro) {
+console.error("Erro ao carregar medicações:", erro);
+
+alert("Não foi possível carregar as medicações.");
+}
+}
+
+// =====================================
+// SALVAR CONSULTA
+// Mantida a remoção da triagem no servidor
+// =====================================
+document
+.getElementById("form-consulta")
+.addEventListener("submit", async function(event) {
+event.preventDefault();
+
+if (salvando) return;
+
+if (!pacienteSelecionado) {
+alert("Selecione um paciente clicando em Atender.");
+return;
+}
+
+const diagnostico = document
+.getElementById("diagnostico")
+.value.trim();
+
+const medicacao =
+document.getElementById("medicacao").value;
+
+const obs = document
+.getElementById("obs")
+.value.trim();
+
+if (!medicacao) {
+alert("Selecione uma medicação.");
+return;
+}
+
+const triagemId = pacienteSelecionado.id;
+const nomePaciente = pacienteSelecionado.nome;
+
+salvando = true;
+
+const botaoSalvar =
+document.getElementById("btn-salvar");
+
+botaoSalvar.disabled = true;
+botaoSalvar.textContent = "Salvando consulta...";
+
+document
+.querySelectorAll(".btn-atender, .btn-chamar-tv")
+.forEach(botao => {
+botao.disabled = true;
+});
+
+try {
+const resposta = await fetch("/consulta", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+triagemId,
+paciente: nomePaciente,
+diagnostico,
+medicacao,
+obs
+})
+});
+
+let resultado;
+
+try {
+resultado = await resposta.json();
+} catch {
+resultado = {};
+}
+
+if (!resposta.ok) {
+throw new Error(
+resultado.erro ||
+"Não foi possível salvar a consulta."
+);
+}
+
+// Mantém o comportamento original:
+// limpa o formulário e atualiza a lista após salvar.
+limparFormulario();
+
+// O servidor salva a consulta e remove somente
+// a triagem atendida do banco de dados.
+await carregar();
+
+alert(
+"✅ Consulta salva com sucesso!\n" +
+"O paciente foi removido da lista de pendentes."
+);
+
+} catch (erro) {
+console.error("Erro ao salvar consulta:", erro);
+
+alert(
+"Erro ao salvar a consulta: " + erro.message
+);
+
+} finally {
+salvando = false;
+
+botaoSalvar.disabled = false;
+botaoSalvar.textContent = "Salvar consulta";
+
+await carregar();
+}
+});
+
+// =====================================
+// INICIALIZAÇÃO
+// =====================================
+carregar();
+carregarMedicacoes();
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,444 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* =====================================
+IDENTIDADE VISUAL - HOSPITAL BELLAVIE
+===================================== */
+
+:root {
+--dourado: #b49665;
+--dourado-escuro: #896b40;
+--champagne: #d9c49e;
+--marfim: #fffdf7;
+--bege: #f1e7d3;
+--fundo: #eee6d8;
+--texto: #51402e;
+--texto-claro: #968066;
+--borda: #d3c1a0;
+--branco: #ffffff;
+--sombra: rgba(75, 54, 32, 0.12);
+}
+
+/* RESET */
+
+* {
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+margin: 0;
+min-height: 100vh;
+padding: 30px 20px;
+
+font-family: 'Montserrat', sans-serif;
+color: var(--texto);
+
+background: var(--fundo);
+}
+
+/* CONTAINER PRINCIPAL */
+
+.container {
+position: relative;
+width: 100%;
+max-width: 1100px;
+margin: 20px auto;
+padding: 40px;
+
+background: linear-gradient(
+145deg,
+#fffdf7,
+#f1e7d3
+);
+
+border: 1px solid var(--dourado);
+border-radius: 4px;
+
+box-shadow:
+0 15px 45px var(--sombra),
+0 0 0 6px rgba(255, 250, 238, 0.5),
+inset 0 0 25px rgba(181, 151, 102, 0.07);
+}
+
+/* MOLDURA INTERNA */
+
+.container::before {
+content: "";
+position: absolute;
+inset: 9px;
+
+border: 1px solid rgba(174, 139, 84, 0.35);
+pointer-events: none;
+}
+
+/* LOGO */
+
+.logo {
+display: block;
+width: 290px;
+max-width: 100%;
+height: 125px;
+margin: 0 auto 20px;
+
+object-fit: contain;
+}
+
+/* TÍTULOS */
+
+h1,
+h2,
+h3,
+h4 {
+color: var(--dourado-escuro);
+font-family: 'Cormorant Garamond', serif;
+font-weight: 600;
+}
+
+h1 {
+font-size: 42px;
+letter-spacing: 2px;
+}
+
+h2 {
+font-size: 36px;
+letter-spacing: 1.5px;
+}
+
+h3 {
+font-size: 27px;
+}
+
+h4 {
+font-size: 22px;
+}
+
+p {
+line-height: 1.7;
+}
+
+.subtitulo {
+color: var(--texto-claro);
+font-family: 'Montserrat', sans-serif;
+font-size: 12px;
+letter-spacing: 0.7px;
+}
+
+/* LINKS */
+
+a {
+color: var(--dourado-escuro);
+text-decoration: none;
+transition: 0.3s;
+}
+
+a:hover {
+color: #b18d55;
+}
+
+.voltar {
+display: inline-block;
+margin-bottom: 20px;
+
+color: var(--dourado);
+font-size: 12px;
+font-weight: 500;
+}
+
+.voltar:hover {
+transform: translateX(-3px);
+}
+
+/* CAMPOS */
+
+input,
+select,
+textarea {
+display: block;
+width: 100%;
+margin: 12px 0;
+padding: 15px;
+
+border: 1px solid var(--borda);
+border-radius: 3px;
+
+background: rgba(255, 255, 255, 0.75);
+color: var(--texto);
+
+font-family: 'Montserrat', sans-serif;
+font-size: 13px;
+
+outline: none;
+transition: 0.3s;
+}
+
+input::placeholder,
+textarea::placeholder {
+color: #a18d71;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+border-color: var(--dourado);
+background: #fffdf8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+border-color: var(--dourado-escuro);
+
+box-shadow:
+0 0 0 3px rgba(174, 139, 84, 0.15);
+}
+
+textarea {
+min-height: 110px;
+resize: vertical;
+}
+
+/* RÓTULOS */
+
+label {
+display: block;
+margin: 16px 0 8px;
+
+color: var(--dourado-escuro);
+font-size: 12px;
+font-weight: 600;
+letter-spacing: 0.4px;
+}
+
+/* BOTÕES */
+
+button {
+padding: 14px 22px;
+
+border: 1px solid #a88752;
+border-radius: 3px;
+
+background: linear-gradient(
+110deg,
+#c4a875,
+#a78650,
+#8f7044
+);
+
+color: #fffaf0;
+
+font-family: 'Montserrat', sans-serif;
+font-size: 13px;
+font-weight: 600;
+letter-spacing: 1px;
+
+cursor: pointer;
+transition: 0.3s;
+
+box-shadow:
+0 5px 15px rgba(112, 82, 42, 0.16),
+inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+button:hover {
+background: linear-gradient(
+110deg,
+#aa8956,
+#947343,
+#785b35
+);
+
+transform: translateY(-2px);
+
+box-shadow:
+0 8px 20px rgba(112, 82, 42, 0.25);
+}
+
+button:active {
+transform: scale(0.98);
+}
+
+button:disabled {
+opacity: 0.65;
+cursor: wait;
+transform: none;
+}
+
+/* BOTÕES PRINCIPAIS */
+
+form > button,
+.botao-principal {
+width: 100%;
+margin-top: 15px;
+}
+
+/* CARTÕES E PAINÉIS */
+
+.card,
+.painel {
+position: relative;
+margin: 18px 0;
+padding: 22px;
+
+border: 1px solid #d8c5a2;
+border-left: 3px solid var(--dourado);
+border-radius: 4px;
+
+background: rgba(255, 253, 247, 0.85);
+
+box-shadow: 0 5px 18px rgba(75, 54, 32, 0.06);
+
+overflow-wrap: anywhere;
+transition: 0.3s;
+}
+
+.card:hover,
+.painel:hover {
+border-color: var(--dourado);
+box-shadow: 0 8px 22px rgba(75, 54, 32, 0.1);
+}
+
+.card b,
+.painel b {
+color: var(--dourado-escuro);
+}
+
+/* MENSAGENS */
+
+.mensagem,
+.vazio {
+padding: 16px;
+
+border: 1px solid #e1d2b8;
+border-radius: 3px;
+
+background: #f8f2e7;
+color: #947343;
+
+font-size: 13px;
+line-height: 1.7;
+}
+
+/* SEPARADORES */
+
+hr {
+margin: 28px 0;
+
+border: none;
+border-top: 1px solid #d9c6a5;
+}
+
+/* TABELAS */
+
+table {
+width: 100%;
+margin: 20px 0;
+
+border-collapse: collapse;
+
+background: var(--marfim);
+border: 1px solid var(--borda);
+}
+
+th {
+background: #e9dcc4;
+color: var(--dourado-escuro);
+
+font-family: 'Montserrat', sans-serif;
+font-size: 12px;
+font-weight: 600;
+letter-spacing: 0.4px;
+
+text-align: left;
+}
+
+th,
+td {
+padding: 14px;
+border-bottom: 1px solid #e8ddca;
+}
+
+td {
+font-size: 13px;
+}
+
+tr:hover td {
+background: #faf5eb;
+}
+
+/* LISTAS */
+
+ul,
+ol {
+line-height: 1.9;
+}
+
+li::marker {
+color: var(--dourado);
+}
+
+/* IMAGENS */
+
+img {
+max-width: 100%;
+}
+
+/* RODAPÉ */
+
+.rodape {
+margin-top: 28px;
+
+color: var(--texto-claro);
+font-size: 11px;
+
+text-align: center;
+letter-spacing: 0.5px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+body {
+padding: 12px;
+}
+
+.container {
+margin: 10px auto;
+padding: 30px 20px;
+}
+
+h1 {
+font-size: 32px;
+}
+
+h2 {
+font-size: 29px;
+}
+
+h3 {
+font-size: 24px;
+}
+
+.logo {
+height: 100px;
+}
+
+table {
+display: block;
+overflow-x: auto;
+white-space: nowrap;
+font-size: 12px;
+}
+
+th,
+td {
+padding: 10px;
+}
+
+button {
+max-width: 100%;
+}
+}
+

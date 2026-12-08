@@ -10,25 +10,29 @@ app.use(cors());
 
 app.use(express.static(path.join(__dirname, "../frontend")));
 
-const DB_FILE = path.join(__dirname, "db.json");
- JSON.parse(fs.readFileSync(DB_FILE));
-function readDB() {
-    if (!fs.existsSync(DB_FILE)) {
-        const inicial = {
-            usuarios: [],
-            pacientes: [],
-            triagens: [],
-            consultas: []
-        };
 
+const DB_FILE = path.join(__dirname, "db.json");
+
+function readDB() {
+    const inicial = {
+        usuarios: [],
+        pacientes: [],
+        triagens: [],
+        consultas: []
+    };
+
+    // Criar o arquivo caso não exista
+    if (!fs.existsSync(DB_FILE)) {
         fs.writeFileSync(
             DB_FILE,
-            JSON.stringify(inicial, null, 2)
+            JSON.stringify(inicial, null, 2),
+            "utf8"
         );
 
         return inicial;
     }
 
+    // Ler o banco existente
     const db = JSON.parse(
         fs.readFileSync(DB_FILE, "utf8")
     );
@@ -42,7 +46,11 @@ function readDB() {
 }
 
 function writeDB(data) {
-fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+    fs.writeFileSync(
+        DB_FILE,
+        JSON.stringify(data, null, 2),
+        "utf8"
+    );
 }
 
 

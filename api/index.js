@@ -143,7 +143,9 @@ res.json(consulta);
 app.get("/medicacoes", (req, res) => {
 const db = readDB();
 res.json(db.consultas);
-});
+// START SERVER
+const PORT = process.env.PORT || 3000;
 
-// START
-module.exports = app;
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
+});

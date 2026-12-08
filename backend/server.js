@@ -706,6 +706,6 @@ historico: historicoChamadas
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log("Sentinela rodando em http://localhost:" + PORT);
+  console.log("Hospital rodando em http://localhost:" + PORT);
 });
 });
